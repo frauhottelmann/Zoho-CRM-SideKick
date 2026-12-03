@@ -37,7 +37,7 @@ Chrome uses the `description` from the manifest (max. 132 characters). AMO calls
 ## Category
 
 - Chrome: Workflow & Planning (alternative: Developer Tools)
-- AMO: Other (alternative: Web Development)
+- AMO: Web Development (set by the release workflow when the add-on is created)
 
 ## Links
 
