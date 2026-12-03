@@ -1,7 +1,7 @@
 {
     "name": "zoho-crm-sidekick",
     "displayName": "SideKick for Zoho CRM",
-    "version": "0.2.0",
+    "version": "0.5.0",
     "description": "Side panel for Zoho CRM admins: metadata browser, record viewer and setup navigation. Not affiliated with Zoho Corporation.",
     "author": "frauhottelmann (based on PowerCRM SideKick 365 by Sofiane GUEZZAR)",
     "scripts": {
