@@ -77,7 +77,7 @@ Tick none of the data types. Then confirm all three statements:
 
 > The package is built with Plasmo/Parcel and is minified. The source code and build instructions (BUILDING.md) are in the uploaded source archive. Build with Node.js 20 and pnpm 8: `pnpm install --frozen-lockfile && pnpm build:firefox`, output in build/firefox-mv3-prod.
 >
-> The linter warnings about innerHTML and the Function constructor come from bundled React, React DOM and MUI X Data Grid, not from the extension's own code. The extension does not load remote code. It only calls the Zoho CRM API on the origin of the current tab (read-only GET requests).
+> The package has no linter warnings. The extension's own code does not use innerHTML, eval or the Function constructor; the few such uses in bundled React DOM and MUI X Data Grid are removed by the patches in patches/ (applied automatically by pnpm install, see README). The extension does not load remote code. It only calls the Zoho CRM API on the origin of the current tab (read-only GET requests).
 >
 > To test it you need a Zoho CRM account; a free Zoho CRM trial or developer sandbox works. Open any CRM page and the SideKick toolbar appears at the right edge.
 

@@ -37,7 +37,7 @@ jobs:
       - name: Check the Chrome build
         run: pnpm lint:chrome
       - name: Lint the Firefox build
-        run: npx --yes web-ext@8 lint --source-dir build/firefox-mv3-prod
+        run: npx --yes web-ext@8 lint --source-dir build/firefox-mv3-prod --warnings-as-errors
       - name: Upload builds
         uses: actions/upload-artifact@v7
         with:

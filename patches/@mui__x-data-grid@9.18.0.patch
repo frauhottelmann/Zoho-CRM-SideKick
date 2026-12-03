@@ -1,0 +1,146 @@
+diff --git a/hooks/features/export/useGridPrintExport.js b/hooks/features/export/useGridPrintExport.js
+index 42e6cb0378414307e121ae694258c8beb960d5ef..309ca9c9f6687b8ebcae1eb0f811d51c50c2f7db 100644
+--- a/hooks/features/export/useGridPrintExport.js
++++ b/hooks/features/export/useGridPrintExport.js
+@@ -153,7 +153,8 @@ const useGridPrintExport = (apiRef, props) => {
+     container.appendChild(gridClone);
+     // To avoid an empty page in start on Chromium based browsers
+     printDoc.body.style.marginTop = '0px';
+-    printDoc.body.innerHTML = container.innerHTML;
++    // Patched for SideKick for Zoho CRM: copy the DOM nodes instead of serialising to innerHTML (AMO linter).
++    printDoc.body.replaceChildren(printDoc.importNode(gridClone, true));
+     const defaultPageStyle = typeof normalizeOptions.pageStyle === 'function' ? normalizeOptions.pageStyle() : normalizeOptions.pageStyle;
+     if (typeof defaultPageStyle === 'string') {
+       // TODO custom styles should always win
+diff --git a/hooks/features/export/useGridPrintExport.mjs b/hooks/features/export/useGridPrintExport.mjs
+index cfdfd1c5737497e03ab274fb680dd69edbce997f..e7c0e1cb346ac431b7ea89ea1c1cdd9153835d8a 100644
+--- a/hooks/features/export/useGridPrintExport.mjs
++++ b/hooks/features/export/useGridPrintExport.mjs
+@@ -146,7 +146,8 @@ export const useGridPrintExport = (apiRef, props) => {
+     container.appendChild(gridClone);
+     // To avoid an empty page in start on Chromium based browsers
+     printDoc.body.style.marginTop = '0px';
+-    printDoc.body.innerHTML = container.innerHTML;
++    // Patched for SideKick for Zoho CRM: copy the DOM nodes instead of serialising to innerHTML (AMO linter).
++    printDoc.body.replaceChildren(printDoc.importNode(gridClone, true));
+     const defaultPageStyle = typeof normalizeOptions.pageStyle === 'function' ? normalizeOptions.pageStyle() : normalizeOptions.pageStyle;
+     if (typeof defaultPageStyle === 'string') {
+       // TODO custom styles should always win
+diff --git a/hooks/features/filter/gridFilterUtils.js b/hooks/features/filter/gridFilterUtils.js
+index 60b6507722bd0d332fce7938b3a0aba2881bad6a..da0359acf6516ed1545ff0b358dd7d33382f2df6 100644
+--- a/hooks/features/filter/gridFilterUtils.js
++++ b/hooks/features/filter/gridFilterUtils.js
+@@ -98,19 +98,6 @@ const removeIncompleteFilterItems = (model, columnsLookup) => {
+   });
+ };
+ exports.removeIncompleteFilterItems = removeIncompleteFilterItems;
+-let hasEval;
+-function getHasEval() {
+-  if (hasEval !== undefined) {
+-    return hasEval;
+-  }
+-  try {
+-    // eslint-disable-next-line no-new-func
+-    hasEval = new Function('return true')();
+-  } catch (_) {
+-    hasEval = false;
+-  }
+-  return hasEval;
+-}
+ /**
+  * Adds default values to the optional fields of a filter items.
+  * @param {GridFilterItem} item The raw filter item.
+@@ -244,8 +231,9 @@ const buildAggregatedFilterItemsApplier = (filterModel, filterValueGetter, apiRe
+   if (appliers.length === 0) {
+     return null;
+   }
+-  if (disableEval || !getHasEval()) {
+-    // This is the original logic, which is used if `eval()` is not supported (aka prevented by CSP).
++  // Patched for SideKick for Zoho CRM: always use the original logic. The variant that
++  // compiles the filter with `new Function()` is removed (AMO linter: no eval).
++  {
+     return (row, shouldApplyFilter) => {
+       const resultPerItemId = {};
+       for (let i = 0; i < appliers.length; i += 1) {
+@@ -258,22 +246,6 @@ const buildAggregatedFilterItemsApplier = (filterModel, filterValueGetter, apiRe
+     };
+   }
+ 
+-  // We generate a new function with `new Function()` to avoid expensive patterns for JS engines
+-  // such as a dynamic object assignment, for example `{ [dynamicKey]: value }`.
+-  // eslint-disable-next-line no-new-func
+-  const filterItemCore = new Function('appliers', 'row', 'shouldApplyFilter', `"use strict";
+-${appliers.map((applier, i) => `const shouldApply${i} = !shouldApplyFilter || shouldApplyFilter(${JSON.stringify(applier.item.field)});`).join('\n')}
+-
+-const result$$ = {
+-${appliers.map((applier, i) => `  ${JSON.stringify(String(applier.item.id))}: !shouldApply${i} ? false : appliers[${i}].fn(row),`).join('\n')}
+-};
+-
+-return result$$;`.replaceAll('$$', String(filterItemsApplierId)));
+-  filterItemsApplierId += 1;
+-
+-  // Assign to the arrow function a name to help debugging
+-  const filterItem = (row, shouldApplyItem) => filterItemCore(appliers, row, shouldApplyItem);
+-  return filterItem;
+ };
+ const shouldQuickFilterExcludeHiddenColumns = filterModel => {
+   return filterModel.quickFilterExcludeHiddenColumns ?? true;
+diff --git a/hooks/features/filter/gridFilterUtils.mjs b/hooks/features/filter/gridFilterUtils.mjs
+index 8fecb0c69a7d5784f84d109413c780299b33a759..6cf8f59dabefac815354edf72c76d51b49ac4c3e 100644
+--- a/hooks/features/filter/gridFilterUtils.mjs
++++ b/hooks/features/filter/gridFilterUtils.mjs
+@@ -85,19 +85,6 @@ export const removeIncompleteFilterItems = (model, columnsLookup) => {
+     items
+   });
+ };
+-let hasEval;
+-function getHasEval() {
+-  if (hasEval !== undefined) {
+-    return hasEval;
+-  }
+-  try {
+-    // eslint-disable-next-line no-new-func
+-    hasEval = new Function('return true')();
+-  } catch (_) {
+-    hasEval = false;
+-  }
+-  return hasEval;
+-}
+ /**
+  * Adds default values to the optional fields of a filter items.
+  * @param {GridFilterItem} item The raw filter item.
+@@ -227,8 +214,9 @@ const buildAggregatedFilterItemsApplier = (filterModel, filterValueGetter, apiRe
+   if (appliers.length === 0) {
+     return null;
+   }
+-  if (disableEval || !getHasEval()) {
+-    // This is the original logic, which is used if `eval()` is not supported (aka prevented by CSP).
++  // Patched for SideKick for Zoho CRM: always use the original logic. The variant that
++  // compiles the filter with `new Function()` is removed (AMO linter: no eval).
++  {
+     return (row, shouldApplyFilter) => {
+       const resultPerItemId = {};
+       for (let i = 0; i < appliers.length; i += 1) {
+@@ -241,22 +229,6 @@ const buildAggregatedFilterItemsApplier = (filterModel, filterValueGetter, apiRe
+     };
+   }
+ 
+-  // We generate a new function with `new Function()` to avoid expensive patterns for JS engines
+-  // such as a dynamic object assignment, for example `{ [dynamicKey]: value }`.
+-  // eslint-disable-next-line no-new-func
+-  const filterItemCore = new Function('appliers', 'row', 'shouldApplyFilter', `"use strict";
+-${appliers.map((applier, i) => `const shouldApply${i} = !shouldApplyFilter || shouldApplyFilter(${JSON.stringify(applier.item.field)});`).join('\n')}
+-
+-const result$$ = {
+-${appliers.map((applier, i) => `  ${JSON.stringify(String(applier.item.id))}: !shouldApply${i} ? false : appliers[${i}].fn(row),`).join('\n')}
+-};
+-
+-return result$$;`.replaceAll('$$', String(filterItemsApplierId)));
+-  filterItemsApplierId += 1;
+-
+-  // Assign to the arrow function a name to help debugging
+-  const filterItem = (row, shouldApplyItem) => filterItemCore(appliers, row, shouldApplyItem);
+-  return filterItem;
+ };
+ export const shouldQuickFilterExcludeHiddenColumns = filterModel => {
+   return filterModel.quickFilterExcludeHiddenColumns ?? true;
