@@ -26,6 +26,8 @@ Supported data centers: `zoho.com`, `zoho.eu`, `zoho.in`, `zoho.com.au`, `zoho.j
 
 ## Development
 
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). [AGENTS.md](AGENTS.md) is the guide for AI coding agents and people alike: architecture, conventions and pitfalls.
+
 ```bash
 pnpm install
 pnpm dev            # development build with live reload (build/chrome-mv3-dev)
