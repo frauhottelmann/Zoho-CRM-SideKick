@@ -59,7 +59,7 @@ A patch only applies to the exact version it names. When Dependabot updates one 
 
 ### Releases
 
-Publishing a GitHub release runs `.github/workflows/release.yml`, which builds the Chrome and Firefox packages and attaches them to the release as `zoho-crm-sidekick-chrome-<version>.zip` and `zoho-crm-sidekick-firefox-<version>.zip`. A tag like `v0.2.0` sets the extension version to `0.2.0`. The workflow can also be started by hand from the Actions tab; the zips are then available as a workflow artifact.
+Publishing a GitHub release runs `.github/workflows/release.yml`, which builds the Chrome and Firefox packages and attaches them to the release as `zoho-crm-sidekick-chrome-<version>.zip` and `zoho-crm-sidekick-firefox-<version>.zip`. The version comes from `package.json` and must match the release tag: for the tag `v0.2.0`, `package.json` needs `"version": "0.2.0"` on the tagged commit. The first job of the workflow compares them and stops the release with an error before anything is built, attached or signed if they differ, so bump `package.json` before you create the release. A run started by hand is only checked when it runs on a tag. The workflow can also be started by hand from the Actions tab; the zips are then available as a workflow artifact.
 
 The workflow has three independent jobs: "Chrome package", "Firefox package" (the Firefox zip and the source archive) and "Sign the Firefox package on AMO". Each job attaches its own files to the release, so if signing on AMO fails, the Chrome and Firefox zips are still attached. The failed job still marks the run as failed; after fixing the cause, "Re-run failed jobs" in the Actions tab repeats only that job.
 

@@ -24,7 +24,7 @@ jobs:
         env:
           RUN_NUMBER: ${{ github.run_number }}
         run: |
-          # package.json is not bumped on release (the tag sets the version), so start from the latest
+          # package.json may already hold the next, unreleased version, so start from the latest
           # release tag. Browsers accept at most four numeric parts, each up to 65535: the fourth part is
           # the run number, so a nightly is newer than its release and older than the next one.
           # Plasmo only accepts three parts in package.json, so the build uses BASE and the fourth part

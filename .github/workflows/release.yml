@@ -11,8 +11,34 @@ permissions:
 # build their packages and attach them to the release. A failed job still marks the run as failed,
 # and "Re-run failed jobs" repeats only that job.
 jobs:
+  # Runs first, so a wrong version stops the release before anything is built, attached or signed.
+  version:
+    name: "Check the version"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      - name: Compare package.json with the release tag
+        env:
+          # A run started by hand is only checked when it runs on a tag; on a branch there is no release
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || (github.ref_type == 'tag' && github.ref_name || '') }}
+        run: |
+          VERSION=$(jq -r .version package.json)
+          if [ -z "$TAG" ]; then
+            echo "::notice::Not started from a release or tag, building version $VERSION from package.json"
+            exit 0
+          fi
+          if [ "${TAG#v}" != "$VERSION" ]; then
+            echo "::error file=package.json::The release tag $TAG does not match the version $VERSION in package.json. Set \"version\": \"${TAG#v}\" in package.json on the tagged commit, or name the tag v$VERSION, then create the release again."
+            exit 1
+          fi
+          echo "Release tag $TAG matches version $VERSION in package.json" >> "$GITHUB_STEP_SUMMARY"
+
   chrome:
     name: "Chrome package"
+    needs: version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -42,6 +68,7 @@ jobs:
 
   firefox:
     name: "Firefox package"
+    needs: version
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.setup.outputs.version }}
@@ -62,10 +89,7 @@ jobs:
       - name: Archive the source code for AMO review
         env:
           VERSION: ${{ steps.setup.outputs.version }}
-        run: |
-          # Include the version change in package.json, so the source builds the same package
-          REF=$(GIT_COMMITTER_NAME=release GIT_COMMITTER_EMAIL=release@localhost GIT_AUTHOR_NAME=release GIT_AUTHOR_EMAIL=release@localhost git stash create)
-          git archive --format=zip -o "dist/zoho-crm-sidekick-source-$VERSION.zip" "${REF:-HEAD}"
+        run: git archive --format=zip -o "dist/zoho-crm-sidekick-source-$VERSION.zip" HEAD
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v7
         with:
