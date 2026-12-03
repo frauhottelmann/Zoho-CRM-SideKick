@@ -16,6 +16,10 @@ class MetadataBrowserButton extends ToolPanelButton {
                     Lists all modules with their API names, and for each module its fields (data type, picklist values,
                     lookups), layouts and related lists. Click an API name to copy it.
                 </Typography>
+                <Typography>
+                    The Settings tab shows the metadata of the setup: users, roles, profiles, workflow rules,
+                    blueprints, variables and more, each exportable as JSON, or all at once.
+                </Typography>
             </>
         );
     }

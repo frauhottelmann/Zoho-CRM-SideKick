@@ -18,7 +18,7 @@ Chrome uses the `description` from the manifest (max. 132 characters). AMO calls
 >
 > Tools
 >
-> • Metadata Browser: every API-enabled module with label, API name and URL name. For each module: fields (data type, mandatory, read-only, lookup module, picklist values), layouts and related lists. Click an API name to copy it, double-click a row for the raw JSON, export grids as CSV or JSON.
+> • Metadata Browser: every API-enabled module with label, API name and URL name. For each module: fields (data type, mandatory, read-only, lookup module, picklist values), layouts and related lists. A Settings tab shows the setup metadata (users, roles, profiles, workflow rules, blueprints, variables and more) and exports it as JSON, one area or all at once. Click an API name to copy it, double-click a row for the raw JSON, export grids as CSV or JSON.
 > • Record Viewer: every field of the record open in the current tab with label, API name and value, or the full JSON from the API. Follows you as you navigate.
 > • Navigation: jump to Zoho CRM setup pages (modules, users, profiles, roles, workflow rules, blueprints, functions, client scripts, audit log) and to the Zoho API Console.
 > • Configuration Manager: choose which tools open automatically and whether panels overlay or resize the page.
