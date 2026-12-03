@@ -72,6 +72,12 @@ If the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` are set (an API 
 
 The Chrome Web Store has no automatic upload here: upload `zoho-crm-sidekick-chrome-<version>.zip` from the release in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole).
 
+### Nightly builds
+
+`.github/workflows/nightly.yml` builds test packages from any branch without a release. Start "Build nightly packages" by hand in the Actions tab and choose the branch. The version is the latest release tag plus the run number as fourth part (for example `0.4.4.12`), so a nightly installs over the release it is based on and the next release installs over the nightly. The Chrome and Firefox zips are kept as separate workflow artifacts for 30 days.
+
+Nightly builds are not attached to a release, not uploaded to a store and not signed by Mozilla. Load the Chrome zip unpacked (`chrome://extensions`, developer mode). Firefox only accepts the unsigned zip as a temporary add-on (`about:debugging`, removed when Firefox restarts) or permanently in Firefox Developer Edition or Nightly with `xpinstall.signatures.required` set to `false` in `about:config`.
+
 ### Store listings
 
 The texts for both stores (descriptions, permission justifications, notes for reviewers, required images) are in [store/listing.md](store/listing.md). The privacy policy is [PRIVACY.md](PRIVACY.md).
