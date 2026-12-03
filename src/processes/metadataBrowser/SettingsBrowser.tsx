@@ -21,6 +21,7 @@ import { downloadJsonFile } from "../../utils/global/common";
 import { ZOHO_SETTINGS, type ZohoSettingDefinition } from "../../utils/zoho/settings";
 import { clearZohoCache, fetchZohoSetting, useZohoModules, useZohoSetting } from "../../utils/zoho/ZohoApi";
 import { JsonDialog, JsonPanel, QueryError } from "./components";
+import FunctionsBrowser from "./FunctionsBrowser";
 import MetadataToolbar from "./MetadataToolbar";
 
 /** Lists the setup areas of Zoho CRM (users, roles, workflow rules, ...) and shows the one selected. */
@@ -68,7 +69,11 @@ function SettingsBrowser() {
             </Stack>
             <Box flex="1 1 auto" minWidth={0} height="100%">
                 {selected ? (
-                    <SettingDetails key={selected.id} setting={selected} />
+                    selected.id === "functions" ? (
+                        <FunctionsBrowser setting={selected} />
+                    ) : (
+                        <SettingDetails key={selected.id} setting={selected} />
+                    )
                 ) : (
                     <Typography variant="body2" color="text.secondary" p={2}>
                         Select a setting to see its metadata. Everything is read with your own permissions, so areas

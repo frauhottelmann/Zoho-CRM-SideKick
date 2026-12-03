@@ -269,3 +269,72 @@ export function useZohoRecord(moduleApiName: string | null, recordId: string | n
         (data) => data.data?.[0] ?? null
     );
 }
+
+export interface ZohoFunctionCode {
+    /** "text" for Deluge (a single .ds file), "zip" for Java, Node.js and Python projects */
+    kind: "text" | "zip";
+    text?: string;
+    blob: Blob;
+    fileName?: string;
+}
+
+/**
+ * Downloads the source code of a function. Unlike the other endpoints this one answers with a file,
+ * not JSON, and it only exists from API v8 on, so it doesn't go through the version fallback.
+ */
+export async function fetchZohoFunctionCode(
+    functionId: string,
+    version?: "draft"
+): Promise<ZohoApiResponse<ZohoFunctionCode>> {
+    if (!getZohoEnvironment(window.location.href)) {
+        return { ok: false, status: 0, error: "This tab is not a Zoho CRM page." };
+    }
+    if (!/^[A-Za-z0-9_-]+$/.test(functionId)) {
+        return { ok: false, status: 0, error: "Invalid function id." };
+    }
+
+    const url = new URL(`${window.location.origin}/crm/v8/settings/functions/${functionId}/code`);
+    if (version) url.searchParams.set("version", version);
+
+    try {
+        const response = await fetch(url.toString(), {
+            method: "GET",
+            credentials: "include",
+            headers: { ...getSessionHeaders(), Accept: "*/*" }
+        });
+        const contentType = response.headers.get("content-type") ?? "";
+
+        if (!response.ok) {
+            if (response.status === 401) {
+                return { ok: false, status: 401, error: "The Zoho session expired. Reload the page and log in again." };
+            }
+            const data = contentType.includes("json") ? await response.json().catch(() => null) : null;
+            return {
+                ok: false,
+                status: response.status,
+                error: data?.message ?? data?.code ?? `Request failed with status ${response.status}.`
+            };
+        }
+
+        const blob = await response.blob();
+        const fileName = response.headers
+            .get("content-disposition")
+            ?.match(/filename\*?=(?:UTF-8'')?"?([^";]+)"?/i)?.[1];
+        // ZIP files start with "PK"; the content type alone isn't reliable for downloads
+        const magic = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        const isZip = contentType.includes("zip") || (magic[0] === 0x50 && magic[1] === 0x4b);
+
+        return {
+            ok: true,
+            status: response.status,
+            data: {
+                kind: isZip ? "zip" : "text",
+                text: isZip ? undefined : await blob.text(),
+                blob,
+                fileName: fileName ? decodeURIComponent(fileName) : undefined
+            }
+        };
+    } catch (e) {
+        return { ok: false, status: 0, error: e instanceof Error ? e.message : String(e) };
+    }
+}
