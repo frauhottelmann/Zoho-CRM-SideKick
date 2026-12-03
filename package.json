@@ -81,6 +81,10 @@
     "pnpm": {
         "overrides": {
             "glob": "^10.5.0"
+        },
+        "patchedDependencies": {
+            "react-dom@18.2.0": "patches/react-dom@18.2.0.patch",
+            "@mui/x-data-grid@9.18.0": "patches/@mui__x-data-grid@9.18.0.patch"
         }
     }
 }

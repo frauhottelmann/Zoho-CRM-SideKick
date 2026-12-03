@@ -7,6 +7,14 @@ settings:
 overrides:
   glob: ^10.5.0
 
+patchedDependencies:
+  '@mui/x-data-grid@9.18.0':
+    hash: ifrxtmnam2nrf5h5gswxbldype
+    path: patches/@mui__x-data-grid@9.18.0.patch
+  react-dom@18.2.0:
+    hash: v4sodwbjghcucxigvaoimoo7ti
+    path: patches/react-dom@18.2.0.patch
+
 dependencies:
   '@emotion/react':
     specifier: ^11.14.0
@@ -25,7 +33,7 @@ dependencies:
     version: 7.3.4(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
   '@mui/x-data-grid':
     specifier: ^9.18.0
-    version: 9.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@mui/material@7.3.4)(@mui/system@9.6.0)(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
+    version: 9.18.0(patch_hash=ifrxtmnam2nrf5h5gswxbldype)(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@mui/material@7.3.4)(@mui/system@9.6.0)(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
   '@uiw/react-json-view':
     specifier: 2.0.0-alpha.46
     version: 2.0.0-alpha.46(@babel/runtime@8.1.5)(react-dom@18.2.0)(react@18.2.0)
@@ -40,7 +48,7 @@ dependencies:
     version: 18.2.0
   react-dom:
     specifier: 18.2.0
-    version: 18.2.0(react@18.2.0)
+    version: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
 
 devDependencies:
   '@ianvs/prettier-plugin-sort-imports':
@@ -265,7 +273,7 @@ packages:
       '@floating-ui/utils': 0.2.12
       '@types/react': 18.2.48
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
       reselect: 5.3.0
       use-sync-external-store: 1.7.0(react@18.2.0)
     dev: false
@@ -619,7 +627,7 @@ packages:
       css-box-model: 1.2.1
       raf-schd: 4.0.3
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
       react-redux: 9.2.0(@types/react@18.2.48)(react@18.2.0)(redux@5.0.1)
       redux: 5.0.1
     transitivePeerDependencies:
@@ -1324,7 +1332,7 @@ packages:
       csstype: 3.2.3
       prop-types: 15.8.1
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
       react-is: 19.2.0
       react-transition-group: 4.4.5(react-dom@18.2.0)(react@18.2.0)
     dev: false
@@ -1550,7 +1558,7 @@ packages:
       react-is: 19.3.1
     dev: false
 
-  /@mui/x-data-grid@9.18.0(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@mui/material@7.3.4)(@mui/system@9.6.0)(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0):
+  /@mui/x-data-grid@9.18.0(patch_hash=ifrxtmnam2nrf5h5gswxbldype)(@emotion/react@11.14.0)(@emotion/styled@11.14.1)(@mui/material@7.3.4)(@mui/system@9.6.0)(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-dsuZFMmL4ir+gIKUJW3bl18QZs7CulRsv/BJhFN+Bi3Lbi31NYVXoei1nwC2HJOdknsL+UIjbtzc+wiyyNkD0A==}
     peerDependencies:
       '@emotion/react': ^11.9.0
@@ -1577,11 +1585,12 @@ packages:
       clsx: 2.1.1
       prop-types: 15.8.1
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
       use-sync-external-store: 1.7.0(react@18.2.0)
     transitivePeerDependencies:
       - '@types/react'
     dev: false
+    patched: true
 
   /@mui/x-internals@9.18.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-6gdqj9FjwmnIeqxX63ZL0eGIiLVNxusn4x6GCVQNZ7Unor3DepzRea4cKh8g0NPuUbeXV7yqTzv5sOcwkkAoCQ==}
@@ -1593,7 +1602,7 @@ packages:
       '@base-ui/utils': 0.5.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
       '@mui/utils': 9.5.0(@types/react@18.2.48)(react@18.2.0)
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     transitivePeerDependencies:
       - '@types/react'
     dev: false
@@ -1609,7 +1618,7 @@ packages:
       '@mui/utils': 9.5.0(@types/react@18.2.48)(react@18.2.0)
       '@mui/x-internals': 9.18.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     transitivePeerDependencies:
       - '@types/react'
     dev: false
@@ -2958,7 +2967,7 @@ packages:
     dependencies:
       bluebird: 3.7.2
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     dev: false
 
   /@plasmohq/init@0.7.0:
@@ -4003,7 +4012,7 @@ packages:
     dependencies:
       '@babel/runtime': 8.1.5
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     dev: false
 
   /@vue/compiler-core@3.3.4:
@@ -5785,7 +5794,7 @@ packages:
       clsx: 1.2.1
       goober: 2.1.18(csstype@3.2.4)
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     transitivePeerDependencies:
       - csstype
     dev: false
@@ -6157,7 +6166,7 @@ packages:
       strip-json-comments: 2.0.1
     dev: false
 
-  /react-dom@18.2.0(react@18.2.0):
+  /react-dom@18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0):
     resolution: {integrity: sha512-6IMTriUmvsjHUjNtEDudZfuDQUoWXVxKHhlEGSk81n4YFS+r/Kl99wXiwlVXtPBtJenozv2P+hxDsw9eA7Xo6g==}
     peerDependencies:
       react: ^18.2.0
@@ -6166,6 +6175,7 @@ packages:
       react: 18.2.0
       scheduler: 0.23.2
     dev: false
+    patched: true
 
   /react-error-overlay@6.0.9:
     resolution: {integrity: sha512-nQTTcUu+ATDbrSD1BZHr5kgSD4oF8OFjxun8uAaL8RwPBacGBNPf/yAuVVdx17N8XNzRDMrZ9XcKZHCjPW+9ew==}
@@ -6223,7 +6233,7 @@ packages:
       loose-envify: 1.4.0
       prop-types: 15.8.1
       react: 18.2.0
-      react-dom: 18.2.0(react@18.2.0)
+      react-dom: 18.2.0(patch_hash=v4sodwbjghcucxigvaoimoo7ti)(react@18.2.0)
     dev: false
 
   /react@18.2.0:

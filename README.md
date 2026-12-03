@@ -40,11 +40,20 @@ Load `build/chrome-mv3-dev` (or `-prod`) as an unpacked extension in `chrome://e
 
 ### Checks on pull requests
 
-Every pull request and every push to `master` runs `.github/workflows/ci.yml`: it installs the dependencies from the lockfile, runs `pnpm format:check` and `pnpm typecheck`, lints the source code with `pnpm lint` ([oxlint](https://oxc.rs), config in `.oxlintrc.json`), builds both the Chrome and the Firefox variant, checks the Chrome build with `pnpm lint:chrome` and lints the Firefox build with `web-ext lint` (errors fail the run, warnings don't).
+Every pull request and every push to `master` runs `.github/workflows/ci.yml`: it installs the dependencies from the lockfile, runs `pnpm format:check` and `pnpm typecheck`, lints the source code with `pnpm lint` ([oxlint](https://oxc.rs), config in `.oxlintrc.json`), builds both the Chrome and the Firefox variant, checks the Chrome build with `pnpm lint:chrome` and lints the Firefox build with `web-ext lint --warnings-as-errors` (warnings fail the run too, so a new AMO warning shows up before upload).
 
 Chrome has no official counterpart to `web-ext lint`, so `scripts/check-chrome-manifest.mjs` validates the built `manifest.json` against the Chrome manifest schema from SchemaStore (vendored in `scripts/schemas/`, refresh it with `pnpm update:chrome-schema`) and adds MV3 checks: every file the manifest references exists in the build, permissions are known, host patterns are valid and listed under `host_permissions`, no MV2-only keys and the Web Store length limits for name and description. oxlint is used instead of ESLint because typescript-eslint does not support TypeScript 7 yet. The unpacked builds are kept as a workflow artifact for 7 days so a pull request can be tried out without building it locally. Nothing is signed or published.
 
 Dependabot (`.github/dependabot.yml`) checks the npm/pnpm dependencies and the GitHub Actions once a week and opens pull requests for updates. Minor and patch updates are grouped into one PR per dependency type; major updates come as separate PRs. These PRs run through the same CI checks.
+
+### Patched dependencies
+
+`patches/` holds two small [pnpm patches](https://pnpm.io/cli/patch) (registered under `pnpm.patchedDependencies` in `package.json`) that remove the code the AMO linter warns about from bundled third-party code:
+
+- `react-dom@18.2.0`: the internal `setInnerHTML` (used only for `dangerouslySetInnerHTML`, which neither the extension nor its dependencies use in the browser) now throws instead of assigning `innerHTML`.
+- `@mui/x-data-grid@9.18.0`: the filter always uses MUI's own code path for pages with a strict CSP instead of compiling the filter with `new Function()`, and the print export copies DOM nodes with `importNode` instead of `innerHTML`.
+
+A patch only applies to the exact version it names. When Dependabot updates one of these packages, recreate the patch for the new version: `pnpm patch <name>@<version>`, make the same changes, `pnpm patch-commit <dir>`, then delete the old patch file and its entry. CI fails on any `web-ext lint` warning, so a missing patch is noticed.
 
 ### Releases
 
