@@ -151,7 +151,7 @@ export const ZOHO_SETTINGS: ZohoSettingDefinition[] = [
     },
     {
         id: "functions",
-        label: "Functions (without code)",
+        label: "Functions",
         group: "Automation",
         path: "settings/functions",
         key: "functions",

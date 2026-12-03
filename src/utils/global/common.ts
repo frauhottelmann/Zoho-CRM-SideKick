@@ -209,7 +209,11 @@ export function getCloseEventName(toolId: string) {
 
 /** Saves `data` as a pretty-printed JSON file through the browser's download dialog. */
 export function downloadJsonFile(data: unknown, fileName: string) {
-    const file = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), fileName);
+}
+
+/** Saves a file through the browser's download dialog. */
+export function downloadBlob(file: Blob, fileName: string) {
     const url = URL.createObjectURL(file);
     const element = document.createElement("a");
     element.href = url;

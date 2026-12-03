@@ -18,7 +18,8 @@ class MetadataBrowserButton extends ToolPanelButton {
                 </Typography>
                 <Typography>
                     The Settings tab shows the metadata of the setup: users, roles, profiles, workflow rules,
-                    blueprints, variables and more, each exportable as JSON, or all at once.
+                    blueprints, variables and more, each exportable as JSON, or all at once. Custom functions show their
+                    source code and can be exported together with it.
                 </Typography>
             </>
         );
