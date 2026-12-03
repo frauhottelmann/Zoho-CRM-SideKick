@@ -7,8 +7,81 @@ on:
 permissions:
   contents: write
 
+# Chrome, Firefox and the AMO signing run as separate jobs: if one of them fails, the others still
+# build their packages and attach them to the release. A failed job still marks the run as failed,
+# and "Re-run failed jobs" repeats only that job.
 jobs:
-  build:
+  chrome:
+    name: "Chrome package"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: setup
+        uses: ./.github/actions/setup
+      - name: Build the extension
+        run: pnpm build:chrome
+      - name: Package the extension
+        run: pnpm package:chrome
+      - name: Rename the package
+        env:
+          VERSION: ${{ steps.setup.outputs.version }}
+        run: |
+          mkdir dist
+          cp build/chrome-mv3-prod.zip "dist/zoho-crm-sidekick-chrome-$VERSION.zip"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: chrome-package
+          path: dist/*
+      - name: Attach the package to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
+  firefox:
+    name: "Firefox package"
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.setup.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: setup
+        uses: ./.github/actions/setup
+      - name: Build the extension
+        run: pnpm build:firefox
+      - name: Package the extension
+        run: pnpm package:firefox
+      - name: Rename the package
+        env:
+          VERSION: ${{ steps.setup.outputs.version }}
+        run: |
+          mkdir dist
+          cp build/firefox-mv3-prod.zip "dist/zoho-crm-sidekick-firefox-$VERSION.zip"
+      - name: Archive the source code for AMO review
+        env:
+          VERSION: ${{ steps.setup.outputs.version }}
+        run: |
+          # Include the version change in package.json, so the source builds the same package
+          REF=$(GIT_COMMITTER_NAME=release GIT_COMMITTER_EMAIL=release@localhost GIT_AUTHOR_NAME=release GIT_AUTHOR_EMAIL=release@localhost git stash create)
+          git archive --format=zip -o "dist/zoho-crm-sidekick-source-$VERSION.zip" "${REF:-HEAD}"
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: firefox-package
+          path: dist/*
+      - name: Attach the packages to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
+  firefox-sign:
+    name: "Sign the Firefox package on AMO"
+    needs: firefox
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     env:
       AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
@@ -16,48 +89,32 @@ jobs:
       # "unlisted" (default): Mozilla signs the .xpi, no store listing.
       # "listed": submit the version to the public AMO listing. The add-on must already exist on AMO.
       AMO_CHANNEL: ${{ vars.AMO_CHANNEL || 'unlisted' }}
+      VERSION: ${{ needs.firefox.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6.1.1
-        with:
-          version: 8
+      - name: Check for AMO credentials
+        id: amo
+        run: |
+          if [ -n "$AMO_JWT_ISSUER" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::AMO_JWT_ISSUER is not set, the Firefox package is not signed"
+          fi
       - uses: actions/setup-node@v7.1.0
+        if: steps.amo.outputs.enabled == 'true'
         with:
           node-version: 20
-          cache: "pnpm"
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Use the release tag as extension version
-        if: github.event_name == 'release'
-        env:
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          VERSION="${TAG#v}"
-          if [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
-            npm pkg set version="$VERSION"
-          else
-            echo "::warning::Tag $TAG is not a valid extension version, keeping $(npm pkg get version)"
-          fi
-      - name: Build the extension
-        run: pnpm build
-      - name: Package the extension
-        run: pnpm package
-      - name: Rename packages
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          mkdir dist
-          cp build/chrome-mv3-prod.zip "dist/zoho-crm-sidekick-chrome-$VERSION.zip"
-          cp build/firefox-mv3-prod.zip "dist/zoho-crm-sidekick-firefox-$VERSION.zip"
-      - name: Archive the source code for AMO review
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          # Include the version change in package.json, so the source builds the same package
-          REF=$(GIT_COMMITTER_NAME=release GIT_COMMITTER_EMAIL=release@localhost GIT_AUTHOR_NAME=release GIT_AUTHOR_EMAIL=release@localhost git stash create)
-          git archive --format=zip -o "dist/zoho-crm-sidekick-source-$VERSION.zip" "${REF:-HEAD}"
+      - name: Download the Firefox package
+        if: steps.amo.outputs.enabled == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: firefox-package
+          path: dist
+      - name: Unpack the Firefox package
+        if: steps.amo.outputs.enabled == 'true'
+        run: unzip -q "dist/zoho-crm-sidekick-firefox-$VERSION.zip" -d firefox-build
       - name: Sign the Firefox package
-        if: github.event_name == 'release' && env.AMO_JWT_ISSUER != ''
+        if: steps.amo.outputs.enabled == 'true'
         run: |
-          VERSION=$(node -p "require('./package.json').version")
           if [ "$AMO_CHANNEL" = "listed" ]; then
             # Listed versions go through Mozilla's review queue, which can take days: don't wait for it
             TIMEOUT=0
@@ -65,24 +122,20 @@ jobs:
             TIMEOUT=900000
           fi
           npx --yes web-ext@8 sign \
-            --source-dir build/firefox-mv3-prod \
+            --source-dir firefox-build \
             --artifacts-dir web-ext-artifacts \
             --channel "$AMO_CHANNEL" \
             --upload-source-code "dist/zoho-crm-sidekick-source-$VERSION.zip" \
             --api-key "$AMO_JWT_ISSUER" \
             --api-secret "$AMO_JWT_SECRET" \
             --approval-timeout "$TIMEOUT"
+          mkdir signed
           if ls web-ext-artifacts/*.xpi >/dev/null 2>&1; then
-            cp web-ext-artifacts/*.xpi "dist/zoho-crm-sidekick-firefox-$VERSION.xpi"
+            cp web-ext-artifacts/*.xpi "signed/zoho-crm-sidekick-firefox-$VERSION.xpi"
           fi
-      - name: Upload workflow artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: extension-packages
-          path: dist/*
-      - name: Attach packages to the release
-        if: github.event_name == 'release'
+      - name: Attach the signed package to the release
+        if: steps.amo.outputs.enabled == 'true' && hashFiles('signed/*.xpi') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" signed/*.xpi --clobber --repo "$GITHUB_REPOSITORY"
