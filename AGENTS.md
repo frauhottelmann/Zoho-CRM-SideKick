@@ -66,7 +66,7 @@ Key points:
 
 ## Releases and store
 
-Releases are built by `.github/workflows/release.yml` when a GitHub release is published (Chrome zip, Firefox zip, source archive, AMO signing). Don't change the version in `package.json` by hand for a release; the tag sets it. Store texts are in `store/listing.md`, the privacy policy in `PRIVACY.md`: update them when a change affects what the extension does, which data it accesses or which permissions it needs.
+Releases are built by `.github/workflows/release.yml` when a GitHub release is published (Chrome zip, Firefox zip, source archive, AMO signing). `.github/workflows/nightly.yml` builds unsigned test packages by hand (`workflow_dispatch`) as workflow artifacts; it must not publish, create releases or use the AMO secrets. Don't change the version in `package.json` by hand for a release; the tag sets it. Store texts are in `store/listing.md`, the privacy policy in `PRIVACY.md`: update them when a change affects what the extension does, which data it accesses or which permissions it needs.
 
 ## Pull requests
 

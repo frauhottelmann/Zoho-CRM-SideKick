@@ -1,0 +1,63 @@
+name: "Build nightly packages"
+# Started by hand from the Actions tab. Builds the Chrome and Firefox packages from the selected branch and
+# keeps them as workflow artifacts. Nothing is published, attached to a release or signed on AMO, so the
+# Firefox zip only loads as a temporary add-on (about:debugging) or in Firefox Developer Edition / Nightly
+# with xpinstall.signatures.required set to false.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    name: "Nightly packages"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The nightly version builds on the latest release tag, which a shallow clone doesn't have
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Set the nightly version
+        id: version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          # package.json is not bumped on release (the tag sets the version), so start from the latest
+          # release tag. Browsers accept at most four numeric parts, each up to 65535: the fourth part is
+          # the run number, so a nightly is newer than its release and older than the next one.
+          TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+          BASE="${TAG#v}"
+          if [[ ! "$BASE" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+            BASE=$(node -p "require('./package.json').version")
+          fi
+          BASE=$(echo "$BASE" | cut -d. -f1-3)
+          VERSION="$BASE.$((RUN_NUMBER % 65536))"
+          npm pkg set version="$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Nightly version $VERSION from ${TAG:-package.json} at $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the extension
+        run: pnpm build
+      - name: Package the extension
+        run: pnpm package
+      - name: Rename the packages
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p dist/chrome dist/firefox
+          cp build/chrome-mv3-prod.zip "dist/chrome/zoho-crm-sidekick-chrome-$VERSION-nightly.zip"
+          cp build/firefox-mv3-prod.zip "dist/firefox/zoho-crm-sidekick-firefox-$VERSION-nightly.zip"
+      - name: Upload the Chrome package
+        uses: actions/upload-artifact@v7
+        with:
+          name: chrome-nightly-${{ steps.version.outputs.version }}-${{ steps.version.outputs.sha }}
+          path: dist/chrome/*
+          retention-days: 30
+      - name: Upload the Firefox package
+        uses: actions/upload-artifact@v7
+        with:
+          name: firefox-nightly-${{ steps.version.outputs.version }}-${{ steps.version.outputs.sha }}
+          path: dist/firefox/*
+          retention-days: 30
