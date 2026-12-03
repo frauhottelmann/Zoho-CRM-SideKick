@@ -121,8 +121,11 @@ jobs:
           else
             TIMEOUT=900000
           fi
+          # AMO requires a license for every listed version ("MIT" is AMO's slug for the MIT License)
+          echo '{"version": {"license": "MIT"}}' > amo-metadata.json
           npx --yes web-ext@8 sign \
             --source-dir firefox-build \
+            --amo-metadata amo-metadata.json \
             --artifacts-dir web-ext-artifacts \
             --channel "$AMO_CHANNEL" \
             --upload-source-code "dist/zoho-crm-sidekick-source-$VERSION.zip" \
