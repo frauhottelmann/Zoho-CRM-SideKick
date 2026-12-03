@@ -1,13 +1,6 @@
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import DownloadIcon from "@mui/icons-material/Download";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
 import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import Tab from "@mui/material/Tab";
@@ -15,22 +8,16 @@ import Tabs from "@mui/material/Tabs";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
-import JsonView from "@uiw/react-json-view";
-import { SnackbarProvider, useSnackbar } from "notistack";
+import { SnackbarProvider } from "notistack";
 import { forwardRef, useMemo, useState } from "react";
 
 import { ProcessButton, type ProcessProps, type ProcessRef } from "../../utils/global/.processClass";
-import { downloadJsonFile } from "../../utils/global/common";
 import useCopyWithSnack from "../../utils/hooks/use/useCopyWithSnack";
 import type { ZohoModule } from "../../utils/zoho/types";
-import {
-    useZohoFields,
-    useZohoLayouts,
-    useZohoModules,
-    useZohoRelatedLists,
-    type ZohoQueryState
-} from "../../utils/zoho/ZohoApi";
+import { useZohoFields, useZohoLayouts, useZohoModules, useZohoRelatedLists } from "../../utils/zoho/ZohoApi";
+import { copyableCell, JsonDialog, JsonPanel, QueryError } from "./components";
 import MetadataToolbar from "./MetadataToolbar";
+import SettingsBrowser from "./SettingsBrowser";
 
 class MetadataBrowserProcess extends ProcessButton {
     static id = "metadatabrowser";
@@ -49,6 +36,25 @@ const MetadataBrowser = forwardRef<ProcessRef, ProcessProps>(function MetadataBr
 });
 
 function MetadataBrowserContent() {
+    const [view, setView] = useState<"modules" | "settings">("modules");
+
+    return (
+        <Stack height="100%" minHeight={0}>
+            <Tabs
+                value={view}
+                onChange={(_, value) => setView(value)}
+                sx={{ px: 1, minHeight: 36, "& .MuiTab-root": { minHeight: 36, py: 0 } }}>
+                <Tab value="modules" label="Modules" />
+                <Tab value="settings" label="Settings" />
+            </Tabs>
+            <Box flex="1 1 auto" minHeight={0}>
+                {view === "modules" ? <ModulesView /> : <SettingsBrowser />}
+            </Box>
+        </Stack>
+    );
+}
+
+function ModulesView() {
     const modules = useZohoModules();
     const [selectedModule, setSelectedModule] = useState<ZohoModule | null>(null);
     const copy = useCopyWithSnack({ textPrefix: "API name" });
@@ -106,15 +112,6 @@ function ModuleDetails(props: { module: ZohoModule }) {
     const { module } = props;
     const [tab, setTab] = useState(0);
     const copy = useCopyWithSnack({ textPrefix: "API name" });
-    const { enqueueSnackbar } = useSnackbar();
-    const copyModuleJson = () =>
-        navigator.clipboard
-            .writeText(JSON.stringify(module, null, 2))
-            .then(() => enqueueSnackbar("Module JSON copied.", { variant: "default" }))
-            .catch((error) => {
-                console.warn("Copy failed", error);
-                enqueueSnackbar("Copying the JSON failed.", { variant: "error" });
-            });
 
     return (
         <Stack height="100%" spacing={0.5}>
@@ -132,24 +129,7 @@ function ModuleDetails(props: { module: ZohoModule }) {
                 {tab === 0 && <FieldsGrid moduleApiName={module.api_name} />}
                 {tab === 1 && <LayoutsGrid moduleApiName={module.api_name} />}
                 {tab === 2 && <RelatedListsGrid moduleApiName={module.api_name} />}
-                {tab === 3 && (
-                    <Stack height="100%" spacing={0.5}>
-                        <Stack direction="row" spacing={1}>
-                            <Button
-                                size="small"
-                                startIcon={<DownloadIcon />}
-                                onClick={() => downloadJsonFile(module, `zoho-module-${module.api_name}.json`)}>
-                                Download JSON
-                            </Button>
-                            <Button size="small" startIcon={<ContentCopyIcon />} onClick={copyModuleJson}>
-                                Copy JSON
-                            </Button>
-                        </Stack>
-                        <Box flex="1 1 auto" minHeight={0} overflow="auto">
-                            <JsonView value={module} collapsed={2} displayDataTypes={false} />
-                        </Box>
-                    </Stack>
-                )}
+                {tab === 3 && <JsonPanel value={module} fileName={`zoho-module-${module.api_name}.json`} />}
             </Box>
         </Stack>
     );
@@ -301,43 +281,6 @@ function RelatedListsGrid(props: { moduleApiName: string }) {
                 }}
             />
         </>
-    );
-}
-
-function copyableCell(copy: (text: string) => void) {
-    return (params: { value?: any }) => (
-        <Tooltip title="Click to copy" placement="left" disableInteractive>
-            <Box
-                component="span"
-                sx={{ cursor: "copy", fontFamily: "monospace" }}
-                onClick={(event) => {
-                    event.stopPropagation();
-                    copy(String(params.value ?? ""));
-                }}>
-                {params.value}
-            </Box>
-        </Tooltip>
-    );
-}
-
-function QueryError(props: { query: ZohoQueryState<any> }) {
-    const { query } = props;
-    if (!query.error) return null;
-    return (
-        <Alert severity="error" sx={{ mb: 0.5 }}>
-            {query.error}
-        </Alert>
-    );
-}
-
-function JsonDialog(props: { value: object | null; onClose: () => void }) {
-    return (
-        <Dialog open={!!props.value} onClose={props.onClose} maxWidth="md" fullWidth>
-            <DialogTitle>Details</DialogTitle>
-            <DialogContent>
-                {props.value && <JsonView value={props.value} collapsed={2} displayDataTypes={false} />}
-            </DialogContent>
-        </Dialog>
     );
 }
 

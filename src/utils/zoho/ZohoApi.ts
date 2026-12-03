@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { getZohoEnvironment } from "./environment";
+import type { ZohoSettingDefinition } from "./settings";
 import type { ZohoApiRequest, ZohoApiResponse, ZohoField, ZohoLayout, ZohoModule, ZohoRelatedList } from "./types";
 
 // API versions the web app serves on its own origin, newest first. The first one that answers is kept.
@@ -119,59 +120,116 @@ export interface ZohoQueryState<T> {
     reload: () => void;
 }
 
-/** Runs a cached GET request whenever `path` changes. A null path means "nothing to load". */
-export function useZohoQuery<T, R = any>(
-    path: string | null,
-    params: ZohoApiRequest["params"] | undefined,
-    select: (data: R) => T
-): ZohoQueryState<T> {
-    const [state, setState] = useState<Omit<ZohoQueryState<T>, "reload">>({
-        data: null,
-        loading: !!path,
-        error: null
-    });
+/**
+ * Runs `load` whenever `key` changes and keeps its result. A null key means "nothing to load".
+ * `reload` clears the request cache first, so the next load asks Zoho again.
+ */
+export function useZohoLoader<T>(key: string | null, load: () => Promise<ZohoApiResponse<T>>): ZohoQueryState<T> {
     const [reloadCount, setReloadCount] = useState(0);
-    const selectRef = useRef(select);
-    selectRef.current = select;
-    const paramsKey = JSON.stringify(params ?? {});
+    const [result, setResult] = useState<{ requestKey: string; data: T | null; error: string | null } | null>(null);
+    const requestKey = key === null ? null : `${key}#${reloadCount}`;
+
+    const loadRef = useRef(load);
+    useEffect(() => {
+        loadRef.current = load;
+    });
 
     useEffect(() => {
-        if (!path) {
-            setState({ data: null, loading: false, error: null });
-            return;
-        }
+        if (requestKey === null) return;
         let cancelled = false;
-        setState((prev) => ({ ...prev, loading: true, error: null }));
-
-        cachedRequest<R>(path, params).then((response) => {
+        loadRef.current().then((response) => {
             if (cancelled) return;
-            if (response.ok) {
-                setState({
-                    data: response.data ? selectRef.current(response.data) : null,
-                    loading: false,
-                    error: null
-                });
-            } else {
-                setState({
-                    data: null,
-                    loading: false,
-                    error: response.error ?? "Unknown error."
-                });
-            }
+            setResult({
+                requestKey,
+                data: response.ok ? (response.data ?? null) : null,
+                error: response.ok ? null : (response.error ?? "Unknown error.")
+            });
         });
-
         return () => {
             cancelled = true;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [path, paramsKey, reloadCount]);
+    }, [requestKey]);
 
     const reload = useCallback(() => {
         clearZohoCache();
         setReloadCount((count) => count + 1);
     }, []);
 
-    return { ...state, reload };
+    // While a new key loads, the previous data stays visible (as before), the error does not
+    const current = result?.requestKey === requestKey ? result : null;
+    return {
+        data: requestKey === null ? null : ((current ?? result)?.data ?? null),
+        loading: requestKey !== null && !current,
+        error: current?.error ?? null,
+        reload
+    };
+}
+
+/** Runs a cached GET request whenever `path` changes. A null path means "nothing to load". */
+export function useZohoQuery<T, R = any>(
+    path: string | null,
+    params: ZohoApiRequest["params"] | undefined,
+    select: (data: R) => T
+): ZohoQueryState<T> {
+    const key = path === null ? null : path + JSON.stringify(params ?? {});
+    return useZohoLoader<T>(key, () =>
+        cachedRequest<R>(path!, params).then((response): ZohoApiResponse<T> =>
+            response.ok
+                ? { ok: true, status: response.status, data: response.data ? select(response.data) : undefined }
+                : { ok: false, status: response.status, error: response.error }
+        )
+    );
+}
+
+// Upper bound for paged settings, so a misbehaving endpoint can't loop forever (50 x 200 entries)
+const MAX_PAGES = 50;
+
+/**
+ * Loads one setup area completely: follows the pages of paged endpoints and returns the content of the
+ * response key, i.e. the list (or object) Zoho returns, without the paging info. An empty answer (204)
+ * becomes an empty list.
+ */
+export async function fetchZohoSetting(
+    setting: ZohoSettingDefinition,
+    moduleApiName?: string | null
+): Promise<ZohoApiResponse<unknown>> {
+    if (setting.needsModule && !moduleApiName) {
+        return { ok: false, status: 0, error: "Select a module first." };
+    }
+    const baseParams = { ...setting.params, ...(setting.needsModule ? { module: moduleApiName } : {}) };
+
+    if (!setting.paginated) {
+        const response = await cachedRequest<Record<string, unknown>>(setting.path, baseParams);
+        if (!response.ok) return response;
+        return { ok: true, status: response.status, data: response.data?.[setting.key] ?? [] };
+    }
+
+    const items: unknown[] = [];
+    let pageToken: string | undefined;
+    for (let page = 1; page <= MAX_PAGES; page++) {
+        const params = {
+            ...baseParams,
+            per_page: setting.perPage ?? 200,
+            ...(pageToken ? { page_token: pageToken } : { page })
+        };
+        const response = await cachedRequest<Record<string, any>>(setting.path, params);
+        if (!response.ok) return response;
+
+        const chunk = response.data?.[setting.key];
+        if (Array.isArray(chunk)) items.push(...chunk);
+        else if (chunk !== undefined && chunk !== null) return { ok: true, status: response.status, data: chunk };
+
+        const info = response.data?.info;
+        if (!info?.more_records) break;
+        pageToken = info.next_page_token ?? undefined;
+    }
+    return { ok: true, status: 200, data: items };
+}
+
+export function useZohoSetting(setting: ZohoSettingDefinition | null, moduleApiName: string | null) {
+    const ready = setting && (!setting.needsModule || moduleApiName);
+    const key = ready ? `${setting.id}:${setting.needsModule ? moduleApiName : ""}` : null;
+    return useZohoLoader<unknown>(key, () => fetchZohoSetting(setting!, moduleApiName));
 }
 
 export function useZohoModules() {
