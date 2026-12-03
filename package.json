@@ -34,14 +34,14 @@
     },
     "devDependencies": {
         "@ianvs/prettier-plugin-sort-imports": "4.7.1",
-        "@mui/types": "^9.5.0",
+        "@mui/types": "^9.6.0",
         "@plasmohq/parcel-resolver": "^0.14.2",
-        "@types/chrome": "0.3.7",
-        "@types/node": "26.6.6",
+        "@types/chrome": "0.3.9",
+        "@types/node": "26.6.11",
         "@types/react": "18.2.48",
         "@types/react-dom": "18.2.18",
         "ajv": "^8.20.0",
-        "oxlint": "^1.93.0",
+        "oxlint": "^1.95.0",
         "prettier": "3.10.1",
         "typescript": "7.0.2"
     },

@@ -34,7 +34,7 @@ dependencies:
     version: 3.0.2(csstype@3.2.4)(react-dom@18.2.0)(react@18.2.0)
   plasmo:
     specifier: 0.90.5
-    version: 0.90.5(@types/node@26.6.6)(react-dom@18.2.0)(react@18.2.0)
+    version: 0.90.5(@types/node@26.6.11)(react-dom@18.2.0)(react@18.2.0)
   react:
     specifier: 18.2.0
     version: 18.2.0
@@ -47,17 +47,17 @@ devDependencies:
     specifier: 4.7.1
     version: 4.7.1(prettier@3.10.1)
   '@mui/types':
-    specifier: ^9.5.0
-    version: 9.5.0(@types/react@18.2.48)
+    specifier: ^9.6.0
+    version: 9.6.0(@types/react@18.2.48)
   '@plasmohq/parcel-resolver':
     specifier: ^0.14.2
     version: 0.14.2
   '@types/chrome':
-    specifier: 0.3.7
-    version: 0.3.7
+    specifier: 0.3.9
+    version: 0.3.9
   '@types/node':
-    specifier: 26.6.6
-    version: 26.6.6
+    specifier: 26.6.11
+    version: 26.6.11
   '@types/react':
     specifier: 18.2.48
     version: 18.2.48
@@ -68,8 +68,8 @@ devDependencies:
     specifier: ^8.20.0
     version: 8.20.0
   oxlint:
-    specifier: ^1.93.0
-    version: 1.93.0
+    specifier: ^1.95.0
+    version: 1.95.0
   prettier:
     specifier: 3.10.1
     version: 3.10.1
@@ -210,13 +210,10 @@ packages:
     engines: {node: '>=6.9.0'}
     dev: false
 
-  /@babel/runtime@7.29.14:
-    resolution: {integrity: sha512-Y5tqevQaUAZhhj82BpYMNC1ssvLQTVAfwKdm8iy8qwmhvC2/CpcAu8OC+QEtjM7pMk7knx83u1Qj8gzkicyelw==}
+  /@babel/runtime@7.29.17:
+    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
     dev: false
-
-  /@babel/runtime@8.1.0:
-    resolution: {integrity: sha512-MQye/pU7gzXerMzlhScFNH1u4Je6rR8cqJWSgAfD+rIwbbtwG8tVDegoI7sWfcXkfVRW09G7vk2vjxGIuKFfwg==}
 
   /@babel/runtime@8.1.2:
     resolution: {integrity: sha512-Ay6HdEKZJAeGs6KKJ/ezCK5ssjFmkvUiR0TEGv/B1abyjLWrQ2RU+M507Ppk0NikhvVFhlEFC1/rHfCiYqSUcw==}
@@ -224,7 +221,6 @@ packages:
 
   /@babel/runtime@8.1.5:
     resolution: {integrity: sha512-XR0q8unX25uRjgbf0N34x/Tn8KCOkRnipHql9RNQZZ9pAgkmrps/C/sdnKPeNj9jIXQjE/cwQOBXRXB8b/LtRA==}
-    dev: false
 
   /@babel/template@7.29.7:
     resolution: {integrity: sha512-puq+Gf35oI24FeN11LkoUQFqv9uwNeWpxXZi/Ji3rRIoKAzKnxRaZ+Gkj0vKS9ZCiTESfng1N9LyOyXvo+m+Gg==}
@@ -265,7 +261,7 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 8.1.2
+      '@babel/runtime': 8.1.5
       '@floating-ui/utils': 0.2.12
       '@types/react': 18.2.48
       react: 18.2.0
@@ -843,7 +839,7 @@ packages:
     engines: {node: '>=18'}
     dev: false
 
-  /@inquirer/checkbox@4.2.4(@types/node@26.6.6):
+  /@inquirer/checkbox@4.2.4(@types/node@26.6.11):
     resolution: {integrity: sha512-2n9Vgf4HSciFq8ttKXk+qy+GsyTXPV1An6QAwe/8bkbbqvG4VW1I/ZY1pNu2rf+h9bdzMLPbRSfcNxkHBy/Ydw==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -853,14 +849,14 @@ packages:
         optional: true
     dependencies:
       '@inquirer/ansi': 1.0.0
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
       '@inquirer/figures': 1.0.13
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/confirm@5.1.18(@types/node@26.6.6):
+  /@inquirer/confirm@5.1.18(@types/node@26.6.11):
     resolution: {integrity: sha512-MilmWOzHa3Ks11tzvuAmFoAd/wRuaP3SwlT1IZhyMke31FKLxPiuDWcGXhU+PKveNOpAc4axzAgrgxuIJJRmLw==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -869,12 +865,12 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/core@10.2.2(@types/node@26.6.6):
+  /@inquirer/core@10.2.2(@types/node@26.6.11):
     resolution: {integrity: sha512-yXq/4QUnk4sHMtmbd7irwiepjB8jXU0kkFRL4nr/aDBA2mDz13cMakEWdDwX3eSCTkk03kwcndD1zfRAIlELxA==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -885,8 +881,8 @@ packages:
     dependencies:
       '@inquirer/ansi': 1.0.0
       '@inquirer/figures': 1.0.13
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       cli-width: 4.1.0
       mute-stream: 2.0.0
       signal-exit: 4.1.0
@@ -894,7 +890,7 @@ packages:
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/editor@4.2.20(@types/node@26.6.6):
+  /@inquirer/editor@4.2.20(@types/node@26.6.11):
     resolution: {integrity: sha512-7omh5y5bK672Q+Brk4HBbnHNowOZwrb/78IFXdrEB9PfdxL3GudQyDk8O9vQ188wj3xrEebS2M9n18BjJoI83g==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -903,13 +899,13 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/external-editor': 1.0.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/external-editor': 1.0.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/expand@4.0.20(@types/node@26.6.6):
+  /@inquirer/expand@4.0.20(@types/node@26.6.11):
     resolution: {integrity: sha512-Dt9S+6qUg94fEvgn54F2Syf0Z3U8xmnBI9ATq2f5h9xt09fs2IJXSCIXyyVHwvggKWFXEY/7jATRo2K6Dkn6Ow==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -918,13 +914,13 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/external-editor@1.0.2(@types/node@26.6.6):
+  /@inquirer/external-editor@1.0.2(@types/node@26.6.11):
     resolution: {integrity: sha512-yy9cOoBnx58TlsPrIxauKIFQTiyH+0MK4e97y4sV9ERbI+zDxw7i2hxHLCIEGIE/8PPvDxGhgzIOTSOWcs6/MQ==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -933,7 +929,7 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
       chardet: 2.1.0
       iconv-lite: 0.7.0
     dev: false
@@ -943,7 +939,7 @@ packages:
     engines: {node: '>=18'}
     dev: false
 
-  /@inquirer/input@4.2.4(@types/node@26.6.6):
+  /@inquirer/input@4.2.4(@types/node@26.6.11):
     resolution: {integrity: sha512-cwSGpLBMwpwcZZsc6s1gThm0J+it/KIJ+1qFL2euLmSKUMGumJ5TcbMgxEjMjNHRGadouIYbiIgruKoDZk7klw==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -952,12 +948,12 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/number@3.0.20(@types/node@26.6.6):
+  /@inquirer/number@3.0.20(@types/node@26.6.11):
     resolution: {integrity: sha512-bbooay64VD1Z6uMfNehED2A2YOPHSJnQLs9/4WNiV/EK+vXczf/R988itL2XLDGTgmhMF2KkiWZo+iEZmc4jqg==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -966,12 +962,12 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/password@4.0.20(@types/node@26.6.6):
+  /@inquirer/password@4.0.20(@types/node@26.6.11):
     resolution: {integrity: sha512-nxSaPV2cPvvoOmRygQR+h0B+Av73B01cqYLcr7NXcGXhbmsYfUb8fDdw2Us1bI2YsX+VvY7I7upgFYsyf8+Nug==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -981,12 +977,12 @@ packages:
         optional: true
     dependencies:
       '@inquirer/ansi': 1.0.0
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/prompts@7.8.6(@types/node@26.6.6):
+  /@inquirer/prompts@7.8.6(@types/node@26.6.11):
     resolution: {integrity: sha512-68JhkiojicX9SBUD8FE/pSKbOKtwoyaVj1kwqLfvjlVXZvOy3iaSWX4dCLsZyYx/5Ur07Fq+yuDNOen+5ce6ig==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -995,20 +991,20 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/checkbox': 4.2.4(@types/node@26.6.6)
-      '@inquirer/confirm': 5.1.18(@types/node@26.6.6)
-      '@inquirer/editor': 4.2.20(@types/node@26.6.6)
-      '@inquirer/expand': 4.0.20(@types/node@26.6.6)
-      '@inquirer/input': 4.2.4(@types/node@26.6.6)
-      '@inquirer/number': 3.0.20(@types/node@26.6.6)
-      '@inquirer/password': 4.0.20(@types/node@26.6.6)
-      '@inquirer/rawlist': 4.1.8(@types/node@26.6.6)
-      '@inquirer/search': 3.1.3(@types/node@26.6.6)
-      '@inquirer/select': 4.3.4(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/checkbox': 4.2.4(@types/node@26.6.11)
+      '@inquirer/confirm': 5.1.18(@types/node@26.6.11)
+      '@inquirer/editor': 4.2.20(@types/node@26.6.11)
+      '@inquirer/expand': 4.0.20(@types/node@26.6.11)
+      '@inquirer/input': 4.2.4(@types/node@26.6.11)
+      '@inquirer/number': 3.0.20(@types/node@26.6.11)
+      '@inquirer/password': 4.0.20(@types/node@26.6.11)
+      '@inquirer/rawlist': 4.1.8(@types/node@26.6.11)
+      '@inquirer/search': 3.1.3(@types/node@26.6.11)
+      '@inquirer/select': 4.3.4(@types/node@26.6.11)
+      '@types/node': 26.6.11
     dev: false
 
-  /@inquirer/rawlist@4.1.8(@types/node@26.6.6):
+  /@inquirer/rawlist@4.1.8(@types/node@26.6.11):
     resolution: {integrity: sha512-CQ2VkIASbgI2PxdzlkeeieLRmniaUU1Aoi5ggEdm6BIyqopE9GuDXdDOj9XiwOqK5qm72oI2i6J+Gnjaa26ejg==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -1017,13 +1013,13 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/search@3.1.3(@types/node@26.6.6):
+  /@inquirer/search@3.1.3(@types/node@26.6.11):
     resolution: {integrity: sha512-D5T6ioybJJH0IiSUK/JXcoRrrm8sXwzrVMjibuPs+AgxmogKslaafy1oxFiorNI4s3ElSkeQZbhYQgLqiL8h6Q==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -1032,14 +1028,14 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
       '@inquirer/figures': 1.0.13
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/select@4.3.4(@types/node@26.6.6):
+  /@inquirer/select@4.3.4(@types/node@26.6.11):
     resolution: {integrity: sha512-Qp20nySRmfbuJBBsgPU7E/cL62Hf250vMZRzYDcBHty2zdD1kKCnoDFWRr0WO2ZzaXp3R7a4esaVGJUx0E6zvA==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -1049,14 +1045,14 @@ packages:
         optional: true
     dependencies:
       '@inquirer/ansi': 1.0.0
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
       '@inquirer/figures': 1.0.13
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       yoctocolors-cjs: 2.1.3
     dev: false
 
-  /@inquirer/type@3.0.8(@types/node@26.6.6):
+  /@inquirer/type@3.0.8(@types/node@26.6.11):
     resolution: {integrity: sha512-lg9Whz8onIHRthWaN1Q9EGLa/0LFJjyM8mEUbL1eTi6yMGvBf8gvyDLtxSXztQsxMvhxxNpJYrwa1YHdq+w4Jw==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -1065,7 +1061,7 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 26.6.11
     dev: false
 
   /@isaacs/cliui@8.0.2:
@@ -1343,7 +1339,7 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       '@mui/utils': 7.3.3(@types/react@18.2.48)(react@18.2.0)
       '@types/react': 18.2.48
       prop-types: 15.8.1
@@ -1379,7 +1375,7 @@ packages:
       '@emotion/styled':
         optional: true
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       '@emotion/cache': 11.14.0
       '@emotion/react': 11.14.0(@types/react@18.2.48)(react@18.2.0)
       '@emotion/serialize': 1.3.3
@@ -1429,7 +1425,7 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 7.28.4
+      '@babel/runtime': 7.29.17
       '@emotion/react': 11.14.0(@types/react@18.2.48)(react@18.2.0)
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0)(@types/react@18.2.48)(react@18.2.0)
       '@mui/private-theming': 7.3.3(@types/react@18.2.48)(react@18.2.0)
@@ -1480,20 +1476,9 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       '@types/react': 18.2.48
     dev: false
-
-  /@mui/types@9.5.0(@types/react@18.2.48):
-    resolution: {integrity: sha512-O0S6xS80qEQqW2CYNrd4GlBEQ1xpMOHZ5b4zO/DaLu6NZmtthM6smEg0Gz/u9gX5vL+8NB3EiBIxmxSCcG590Q==}
-    peerDependencies:
-      '@types/react': ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
-    dependencies:
-      '@babel/runtime': 8.1.0
-      '@types/react': 18.2.48
 
   /@mui/types@9.6.0(@types/react@18.2.48):
     resolution: {integrity: sha512-51w7j6oeH1SC8VosQM/lI0lXxWPiVEMIdYM0TNzpDL8gbBwKMC91nNLgh+1qJxV3cwXchLPllSYMl+NdVe5+hA==}
@@ -1505,7 +1490,6 @@ packages:
     dependencies:
       '@babel/runtime': 8.1.5
       '@types/react': 18.2.48
-    dev: false
 
   /@mui/utils@7.3.3(@types/react@18.2.48)(react@18.2.0):
     resolution: {integrity: sha512-kwNAUh7bLZ7mRz9JZ+6qfRnnxbE4Zuc+RzXnhSpRSxjTlSTj7b4JxRLXpG+MVtPVtqks5k/XC8No1Vs3x4Z2gg==}
@@ -1517,7 +1501,7 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 7.28.4
+      '@babel/runtime': 7.29.17
       '@mui/types': 7.4.12(@types/react@18.2.48)
       '@types/prop-types': 15.7.15
       '@types/react': 18.2.48
@@ -1537,8 +1521,8 @@ packages:
       '@types/react':
         optional: true
     dependencies:
-      '@babel/runtime': 8.1.2
-      '@mui/types': 9.5.0(@types/react@18.2.48)
+      '@babel/runtime': 8.1.5
+      '@mui/types': 9.6.0(@types/react@18.2.48)
       '@types/prop-types': 15.7.15
       '@types/react': 18.2.48
       clsx: 2.1.1
@@ -1605,7 +1589,7 @@ packages:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
     dependencies:
-      '@babel/runtime': 8.1.2
+      '@babel/runtime': 8.1.5
       '@base-ui/utils': 0.5.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
       '@mui/utils': 9.5.0(@types/react@18.2.48)(react@18.2.0)
       react: 18.2.0
@@ -1620,7 +1604,7 @@ packages:
       react: ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
     dependencies:
-      '@babel/runtime': 8.1.2
+      '@babel/runtime': 8.1.5
       '@base-ui/utils': 0.5.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
       '@mui/utils': 9.5.0(@types/react@18.2.48)(react@18.2.0)
       '@mui/x-internals': 9.18.0(@types/react@18.2.48)(react-dom@18.2.0)(react@18.2.0)
@@ -1648,8 +1632,8 @@ packages:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.19.1
 
-  /@oxlint/binding-android-arm-eabi@1.93.0:
-    resolution: {integrity: sha512-KKw70pbD5Pvq3G2lJ+WQ71XPMjCmg37rkSe2+mDqCRP3PoTSdDMuEi4UOnE8JBtyNM7bek61EC2s0Jt7S7u+Sg==}
+  /@oxlint/binding-android-arm-eabi@1.95.0:
+    resolution: {integrity: sha512-hJna6w3COWJjfMPxomjZL82klTdrITm56PEpCsfO/xMkzQw/fNtJWauQ/YEwQqVttj0L5vDIa8rCcuhfAE3L4w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
@@ -1657,8 +1641,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-android-arm64@1.93.0:
-    resolution: {integrity: sha512-fvr1fTUZGelwRxKDt64pf28aL1WaWgviwz3X+E/FcRYvrlEahH0NECRz/c1SY+K+KWmZk5uAf6h1kQnyBkp/2A==}
+  /@oxlint/binding-android-arm64@1.95.0:
+    resolution: {integrity: sha512-uAIGZQ9uJVUeogeWOSboI3F7twOuM4mNuZcHXD9+LdYLcWp7J6kbtRUXJ6GVqcs5E0Cjb4emmSBK9FNrkGuhqQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
@@ -1666,8 +1650,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-darwin-arm64@1.93.0:
-    resolution: {integrity: sha512-VdvSN9JRf4Es6ZzoAdvEeh8tgKdw8L4H82WmA8MMPVfPdZGCwE/nI27Z1HrRHYQhPxOh4kmnxQEioSUFrOvDaw==}
+  /@oxlint/binding-darwin-arm64@1.95.0:
+    resolution: {integrity: sha512-Ogh1vfHO5vshKRop/He46r+WqC5BTqonYwhB4fp9e2gvOFvg1Xi6XsHTuM/lBSH85ZcaG+DS99EMAy9GcwDong==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
@@ -1675,8 +1659,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-darwin-x64@1.93.0:
-    resolution: {integrity: sha512-QR1V890Ml0YGRG0F/iV0K9igG+pOhe+VWd+aZnxY849rRHZf3F2gEoQks5+GVHf105X9Mh/6HdShTP5juekG2g==}
+  /@oxlint/binding-darwin-x64@1.95.0:
+    resolution: {integrity: sha512-kTrE1xfpQUBMMS50Ws6KY92N8OsJ8LE6JqxKqkHEY3KdsmguQ6kKVGSjzyt1HLwsSi0fQCvNRog8YRBBovD1AA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
@@ -1684,8 +1668,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-freebsd-x64@1.93.0:
-    resolution: {integrity: sha512-jDfIbi30zZaKi+rTvig3sge+Xhi8pFFSgHxb0jzovc4qh8ETm/irKV9c7N/JsuwnYc5sbvf4IC8w1vQQ0IL+BA==}
+  /@oxlint/binding-freebsd-x64@1.95.0:
+    resolution: {integrity: sha512-ho7E1VCInK0VnpneRaI1BEpe1ceJE8VjxP2O9THWdReV6bth1Q4+80kYVGGK47mHRyZ2NGztQZ2dWRo6j1lavA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
@@ -1693,8 +1677,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-arm-gnueabihf@1.93.0:
-    resolution: {integrity: sha512-qtxZ714ND/koFgVH00QgxlzZiIbRPmguaPhnHRU5DFFtrtEdOrSnZD4U/H2AzXrXkZ59eQbMBnJwbum5XohrIQ==}
+  /@oxlint/binding-linux-arm-gnueabihf@1.95.0:
+    resolution: {integrity: sha512-94afnouMHcnHr/OtRh07gG5LehC9M0GjiSoik3xxTtrmq6cWxXOTAhYlBtxa67u/GlycbnHlDoGJfYlTshcr/w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
@@ -1702,8 +1686,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-arm-musleabihf@1.93.0:
-    resolution: {integrity: sha512-5pJ9NjMvH7WMUqXB6bTTOSemBm39w2cod27Hu3+Yom/GhbTeNXlYcpDx1o4CgBP6fhp0YHG66TNdVaUm6sHjsA==}
+  /@oxlint/binding-linux-arm-musleabihf@1.95.0:
+    resolution: {integrity: sha512-LEeclqV1/fafxPgJWN21Bri6HBBBZpEFluq/ZH7Avvu9HjJh/XOn6WwogJqX9X7pG2aITZ2nRH39+sUKEQt2WA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
@@ -1711,8 +1695,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-arm64-gnu@1.93.0:
-    resolution: {integrity: sha512-pRf+7jtbt2fHE23SX7qBxRgnBZicUgsoCK1PVIjnOk+t3a6UBkpt/GrKI99WlxsKUxftz/5nv/kfKvScmYywkw==}
+  /@oxlint/binding-linux-arm64-gnu@1.95.0:
+    resolution: {integrity: sha512-EpXpEQKmgtkvc6RyU84LM1e3CrVDWQkgghVzf1hMGgwjBzgKAJ/QntHgnzmu5cNeLBfa7GPCY+gGXxEll8Adcg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -1720,8 +1704,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-arm64-musl@1.93.0:
-    resolution: {integrity: sha512-zM8Fd/K8sqGvsBcJBZ3oVZ3ctGWbszA08IaGt5gFFF5RcunppAI/ZnAXbouABvnWeJ//S44KKlfPZnDDbeiphg==}
+  /@oxlint/binding-linux-arm64-musl@1.95.0:
+    resolution: {integrity: sha512-+96Md8c2BAgFp8nWHrUrpqba87DoU+HVJYIun6qA+QKFoeNd3xAWq1JYE6da4nVli9GgwRpfncfRePcgmQQaIQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
@@ -1729,8 +1713,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-ppc64-gnu@1.93.0:
-    resolution: {integrity: sha512-7qKCnvhZKDXJG2pdbLazd2hw4FxjJHbZOFrrbzyy5PdHfPLH9vnNUa1le01A8uItZuYKPBPncH+HCoEiFT4SgA==}
+  /@oxlint/binding-linux-ppc64-gnu@1.95.0:
+    resolution: {integrity: sha512-6yG99vsXct3Uv536w6Z1s03w2makRKnE0q3eJSmf+W/IwPmO56QLk8XUA6ebu/R5peCbJ67HmcWqACH+kg/6Bg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
@@ -1738,8 +1722,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-riscv64-gnu@1.93.0:
-    resolution: {integrity: sha512-2pgulxC6G8V5wE750NJE/fRkf9aO6i6yoj10wyaR2EdiNtan4OemsOtsQ0ZTXGdY8Q3IoTmlND3GYvjJsvikYg==}
+  /@oxlint/binding-linux-riscv64-gnu@1.95.0:
+    resolution: {integrity: sha512-Eir0Z4ldh55AsQUqVDlLF4Pw3lSFXIdAl8ZNgU8tp/gTwT9JVCzWY0o3+ys9pCcpTN0vCqBwwuQfAUxzbIgvcQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
@@ -1747,8 +1731,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-riscv64-musl@1.93.0:
-    resolution: {integrity: sha512-yWsn6Gg2PnGG5jlyDz5+pHGiMTMiy4adaa4WRMzDgzB8efaShk1JMmTHIBSVLQMh0tYXRs4CN5uJCO79r4Mi4g==}
+  /@oxlint/binding-linux-riscv64-musl@1.95.0:
+    resolution: {integrity: sha512-ceRx+K2WJ7C3tIv+XjZS28oAoZ7DY29ZcWChPdXG5M100phI72FRDYwGRlWZEeDfmkROnarLTMKnnrQAtsC42Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
@@ -1756,8 +1740,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-s390x-gnu@1.93.0:
-    resolution: {integrity: sha512-WCn5plwp/ezS2RDPQKp0/EXEVRr9/dDexUdRKmsMFqzNM5xBSZ1wbsi3PuMk1VfkMRnI5BuazCsziCWMXRDOlw==}
+  /@oxlint/binding-linux-s390x-gnu@1.95.0:
+    resolution: {integrity: sha512-WbD3sM08ZDk2QE6060wK/omihQKbRm+LVzKIg4W5zNTbEhYJChciqX49UZuqW59RGF+wBUxzAup7egUIESTjUA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
@@ -1765,8 +1749,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-x64-gnu@1.93.0:
-    resolution: {integrity: sha512-F2CGjb9LAkzH+IYTZSzd1klQ1vk5z6Utjax64WeLByCkYXbVDbsun+Oy2hLfW2MDSKCvW+jwy/9ld0EPgdeu+A==}
+  /@oxlint/binding-linux-x64-gnu@1.95.0:
+    resolution: {integrity: sha512-F4ST2ZkFIiLL9OKyRCyC0KQQpwM5WIv0GTcMiZuYVa6xSRJHR05iVRqst+arOVudEPkhP47EnbuoC9UfVCYDyg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -1774,8 +1758,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-linux-x64-musl@1.93.0:
-    resolution: {integrity: sha512-plf5DE2objcG8Tf7mXRuRa8tT8rzDkpjqXQtKoGsKHWkpgsialbON1+cCtoSEUTVbQUjXvuAm8vV9+3rR0yCBw==}
+  /@oxlint/binding-linux-x64-musl@1.95.0:
+    resolution: {integrity: sha512-hEpYDZatpuxLrWlTlkwhHZ1e8QkL02aFS55BPQX1XA9iOd+yUEADGFF1iY6z+xkw6RkpzXFrtnDFe4/JNOLSRA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
@@ -1783,8 +1767,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-openharmony-arm64@1.93.0:
-    resolution: {integrity: sha512-Kp2yJrKvoTe9FfKdO/xwLNUbs2bYTMKx0+aoQD1s0h/Tx0kSgtHSdGmrk8tTKdluosjFbo88qYRIaNIX43AfFw==}
+  /@oxlint/binding-openharmony-arm64@1.95.0:
+    resolution: {integrity: sha512-+JwIH9/uLgQXfxBvOAKzvp616m5i0fBR5ELEBHm5D+++fStBZ+74T7YW4xBpX13zNU2blr52Swoe3GTF1JyqRg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
@@ -1792,8 +1776,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-win32-arm64-msvc@1.93.0:
-    resolution: {integrity: sha512-vigjcHCFsR6KjnWTEVfaCxcMYapEuaK9FZa1MpewwQ1S+Xud3v0okfkj1RySsD6RF1NRHIjSlQSalTnKIaj3nA==}
+  /@oxlint/binding-win32-arm64-msvc@1.95.0:
+    resolution: {integrity: sha512-pzJgcp3WkOSchukg5y5pn5mVIQ6P83RDI79YJ9gQZKed1pOgjhrmlc5AMizjuq6/P8VifhxzBsMqYI6LLjO2TA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
@@ -1801,8 +1785,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-win32-ia32-msvc@1.93.0:
-    resolution: {integrity: sha512-0Ot3BEe/AAr2/uQhe55r8CmPlperYk2mQmxdutOru7oU0kir6IiEVHb1TG3GORRlfra97lPHVDLhgmihiKzLrg==}
+  /@oxlint/binding-win32-ia32-msvc@1.95.0:
+    resolution: {integrity: sha512-54MeQvLRXkJqF1nEFs7wb73SrnurZJQy9fVK4NdEwumNKVwyUUxpGHhvfDMIY2NqJZS7kz0pY9uVty5664Gt1Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
@@ -1810,8 +1794,8 @@ packages:
     dev: true
     optional: true
 
-  /@oxlint/binding-win32-x64-msvc@1.93.0:
-    resolution: {integrity: sha512-ZzzIIVs/Qkm8trUWYKF0OYub5ALlv50/3gsEZbKAvWgz+yNJX6uRmQ8ySPXU2Q0/Y9m4JCOjhpmC8XUYbPHX5Q==}
+  /@oxlint/binding-win32-x64-msvc@1.95.0:
+    resolution: {integrity: sha512-I/Fn+Fed1qzb1k2uRjMe2VRtRN1+ZObyU+E76B6v/Ul3Z6JdeAW5zBHSe0n5d8a0ZyU4iorzVy0Rw9LYgo3MSQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -3765,8 +3749,8 @@ packages:
     engines: {node: '>=10.13.0'}
     dev: false
 
-  /@types/chrome@0.3.7:
-    resolution: {integrity: sha512-jWZgbHqWbTL1a5+PoyN0OJutNyejWgyZ5MdcvKo6iJE1TNRtXR3FxsC4WzNl52yZWPidfWC8NV/VUNZf+OFKcA==}
+  /@types/chrome@0.3.9:
+    resolution: {integrity: sha512-zZP3RKBKKMOid/kHMdZ2y86bufkh4MGGXa9PE/prbqZGWW4jp+2dFVf8ztUVO9QhwCz6Dy2VYQst3pgFjy2HzQ==}
     dependencies:
       '@types/har-format': 1.2.16
     dev: true
@@ -3782,8 +3766,8 @@ packages:
   /@types/http-cache-semantics@4.0.4:
     resolution: {integrity: sha512-1m0bIFVc7eJWyve9S0RnuRgcQqF/Xd5QsUZAZeQFr1Q3/p9JWoQQEqmVy+DPTNpGXwhgIetAoYF8JSc33q29QA==}
 
-  /@types/node@26.6.6:
-    resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
+  /@types/node@26.6.11:
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
     dependencies:
       undici-types: 8.9.0
 
@@ -4186,7 +4170,7 @@ packages:
     resolution: {integrity: sha512-Cg7TFGpIr01vOQNODXOOaGz2NpCU5gl8x1qJFbb6hbZxR7XrcE2vtbAsTAbJ7/xwJtUuJEw8K8Zr/AE0LHlesg==}
     engines: {node: '>=10', npm: '>=6'}
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       cosmiconfig: 7.1.0
       resolve: 1.22.10
     dev: false
@@ -4599,7 +4583,7 @@ packages:
   /dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       csstype: 3.2.3
     dev: false
 
@@ -5116,7 +5100,7 @@ packages:
     resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==}
     dev: false
 
-  /inquirer@12.5.0(@types/node@26.6.6):
+  /inquirer@12.5.0(@types/node@26.6.11):
     resolution: {integrity: sha512-aiBBq5aKF1k87MTxXDylLfwpRwToShiHrSv4EmB07EYyLgmnjEz5B3rn0aGw1X3JA/64Ngf2T54oGwc+BCsPIQ==}
     engines: {node: '>=18'}
     peerDependencies:
@@ -5125,10 +5109,10 @@ packages:
       '@types/node':
         optional: true
     dependencies:
-      '@inquirer/core': 10.2.2(@types/node@26.6.6)
-      '@inquirer/prompts': 7.8.6(@types/node@26.6.6)
-      '@inquirer/type': 3.0.8(@types/node@26.6.6)
-      '@types/node': 26.6.6
+      '@inquirer/core': 10.2.2(@types/node@26.6.11)
+      '@inquirer/prompts': 7.8.6(@types/node@26.6.11)
+      '@inquirer/type': 3.0.8(@types/node@26.6.11)
+      '@types/node': 26.6.11
       ansi-escapes: 4.3.2
       mute-stream: 2.0.0
       run-async: 3.0.0
@@ -5257,7 +5241,7 @@ packages:
     resolution: {integrity: sha512-+DWg8jCJG2TEnpy7kOm/7/AxaYoaRbjVB4LFZLySZlWn8exGs3A4OLJR966cVvU26N7X9TWxl+Jsw7dzAqKT6g==}
     engines: {node: '>=16'}
     dependencies:
-      '@babel/runtime': 7.29.14
+      '@babel/runtime': 7.29.17
       ts-algebra: 2.0.0
     dev: false
 
@@ -5837,12 +5821,12 @@ packages:
   /ordered-binary@1.6.0:
     resolution: {integrity: sha512-IQh2aMfMIDbPjI/8a3Edr+PiOpcsB7yo8NdW7aHWVaoR/pcDldunMvnnwbk/auPGqmKeAdxtZl7MHX/QmPwhvQ==}
 
-  /oxlint@1.93.0:
-    resolution: {integrity: sha512-19JMsQFX+YvEbcUTFQxjTwhvs0Ibg0D6CFneSLgpwnACWcY/6LjhpGpkPodh0T5aIT1pjMTLlYaeBFzaVgugTA==}
+  /oxlint@1.95.0:
+    resolution: {integrity: sha512-eNzjFjm1TU02/+ohAJjOB7aekRQgTXhOWxMGscEm8VJMokNnnix+PCZn7kqIuGIqxAoBnHxatqlN3Chz3N6PKA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
-      oxlint-tsgolint: '>=7.0.2005'
+      oxlint-tsgolint: '>=7.0.2008'
       vite-plus: '*'
     peerDependenciesMeta:
       oxlint-tsgolint:
@@ -5850,25 +5834,25 @@ packages:
       vite-plus:
         optional: true
     optionalDependencies:
-      '@oxlint/binding-android-arm-eabi': 1.93.0
-      '@oxlint/binding-android-arm64': 1.93.0
-      '@oxlint/binding-darwin-arm64': 1.93.0
-      '@oxlint/binding-darwin-x64': 1.93.0
-      '@oxlint/binding-freebsd-x64': 1.93.0
-      '@oxlint/binding-linux-arm-gnueabihf': 1.93.0
-      '@oxlint/binding-linux-arm-musleabihf': 1.93.0
-      '@oxlint/binding-linux-arm64-gnu': 1.93.0
-      '@oxlint/binding-linux-arm64-musl': 1.93.0
-      '@oxlint/binding-linux-ppc64-gnu': 1.93.0
-      '@oxlint/binding-linux-riscv64-gnu': 1.93.0
-      '@oxlint/binding-linux-riscv64-musl': 1.93.0
-      '@oxlint/binding-linux-s390x-gnu': 1.93.0
-      '@oxlint/binding-linux-x64-gnu': 1.93.0
-      '@oxlint/binding-linux-x64-musl': 1.93.0
-      '@oxlint/binding-openharmony-arm64': 1.93.0
-      '@oxlint/binding-win32-arm64-msvc': 1.93.0
-      '@oxlint/binding-win32-ia32-msvc': 1.93.0
-      '@oxlint/binding-win32-x64-msvc': 1.93.0
+      '@oxlint/binding-android-arm-eabi': 1.95.0
+      '@oxlint/binding-android-arm64': 1.95.0
+      '@oxlint/binding-darwin-arm64': 1.95.0
+      '@oxlint/binding-darwin-x64': 1.95.0
+      '@oxlint/binding-freebsd-x64': 1.95.0
+      '@oxlint/binding-linux-arm-gnueabihf': 1.95.0
+      '@oxlint/binding-linux-arm-musleabihf': 1.95.0
+      '@oxlint/binding-linux-arm64-gnu': 1.95.0
+      '@oxlint/binding-linux-arm64-musl': 1.95.0
+      '@oxlint/binding-linux-ppc64-gnu': 1.95.0
+      '@oxlint/binding-linux-riscv64-gnu': 1.95.0
+      '@oxlint/binding-linux-riscv64-musl': 1.95.0
+      '@oxlint/binding-linux-s390x-gnu': 1.95.0
+      '@oxlint/binding-linux-x64-gnu': 1.95.0
+      '@oxlint/binding-linux-x64-musl': 1.95.0
+      '@oxlint/binding-openharmony-arm64': 1.95.0
+      '@oxlint/binding-win32-arm64-msvc': 1.95.0
+      '@oxlint/binding-win32-ia32-msvc': 1.95.0
+      '@oxlint/binding-win32-x64-msvc': 1.95.0
     dev: true
 
   /p-cancelable@3.0.0:
@@ -5965,7 +5949,7 @@ packages:
     engines: {node: '>= 6'}
     dev: false
 
-  /plasmo@0.90.5(@types/node@26.6.6)(react-dom@18.2.0)(react@18.2.0):
+  /plasmo@0.90.5(@types/node@26.6.11)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-VRFsRCHTKCDSRz7ZGmN4hCFqrHE8z7vDYqJK63v5gjRs+EUFdfEciQyGhPmG5NkT+yPvmMZO+R/j1HU/pg2BKA==}
     hasBin: true
     dependencies:
@@ -5988,7 +5972,7 @@ packages:
       get-port: 7.1.0
       got: 14.4.6
       ignore: 7.0.3
-      inquirer: 12.5.0(@types/node@26.6.6)
+      inquirer: 12.5.0(@types/node@26.6.11)
       is-path-inside: 4.0.0
       json5: 2.2.3
       mnemonic-id: 3.2.7
@@ -6234,7 +6218,7 @@ packages:
       react: '>=16.6.0'
       react-dom: '>=16.6.0'
     dependencies:
-      '@babel/runtime': 7.28.4
+      '@babel/runtime': 7.29.17
       dom-helpers: 5.2.1
       loose-envify: 1.4.0
       prop-types: 15.8.1
