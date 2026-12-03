@@ -50,6 +50,8 @@ Dependabot (`.github/dependabot.yml`) checks the npm/pnpm dependencies and the G
 
 Publishing a GitHub release runs `.github/workflows/release.yml`, which builds the Chrome and Firefox packages and attaches them to the release as `zoho-crm-sidekick-chrome-<version>.zip` and `zoho-crm-sidekick-firefox-<version>.zip`. A tag like `v0.2.0` sets the extension version to `0.2.0`. The workflow can also be started by hand from the Actions tab; the zips are then available as a workflow artifact.
 
+The workflow has three independent jobs: "Chrome package", "Firefox package" (the Firefox zip and the source archive) and "Sign the Firefox package on AMO". Each job attaches its own files to the release, so if signing on AMO fails, the Chrome and Firefox zips are still attached. The failed job still marks the run as failed; after fixing the cause, "Re-run failed jobs" in the Actions tab repeats only that job.
+
 Every release also gets `zoho-crm-sidekick-source-<version>.zip`, the source code that AMO asks for because the package is minified. [BUILDING.md](BUILDING.md) in it explains how to build the package from it.
 
 If the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` are set (an API key from the [AMO Developer Hub](https://addons.mozilla.org/developers/addon/api/key/)), each release is uploaded to AMO together with the source archive. AMO accepts each version only once, so every release needs a new version number. Without the secrets the step is skipped. The repository variable `AMO_CHANNEL` decides where it goes:

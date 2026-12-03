@@ -1,0 +1,35 @@
+name: "Set up the build"
+description: "Installs pnpm, Node.js and the dependencies, and sets the extension version from the release tag"
+outputs:
+  version:
+    description: "Extension version from package.json, after applying the release tag"
+    value: ${{ steps.version.outputs.version }}
+runs:
+  using: "composite"
+  steps:
+    - uses: pnpm/action-setup@v6.1.1
+      with:
+        version: 8
+    - uses: actions/setup-node@v7.1.0
+      with:
+        node-version: 20
+        cache: "pnpm"
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+    - name: Use the release tag as extension version
+      if: github.event_name == 'release'
+      shell: bash
+      env:
+        TAG: ${{ github.event.release.tag_name }}
+      run: |
+        VERSION="${TAG#v}"
+        if [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,3}$ ]]; then
+          npm pkg set version="$VERSION"
+        else
+          echo "::warning::Tag $TAG is not a valid extension version, keeping $(npm pkg get version)"
+        fi
+    - name: Read the extension version
+      id: version
+      shell: bash
+      run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
