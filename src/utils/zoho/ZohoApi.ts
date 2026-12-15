@@ -34,7 +34,11 @@ function getSessionHeaders(): Record<string, string> {
     return headers;
 }
 
-async function fetchVersion<T>(version: string, request: ZohoApiRequest): Promise<ZohoApiResponse<T> | null> {
+async function fetchVersion<T>(
+    version: string,
+    request: ZohoApiRequest,
+    tryNext = !workingVersion
+): Promise<ZohoApiResponse<T> | null> {
     const url = new URL(`${window.location.origin}/crm/${version}/${request.path}`);
     Object.entries(request.params ?? {}).forEach(([key, value]) => {
         if (value !== undefined && value !== null) url.searchParams.set(key, String(value));
@@ -47,7 +51,7 @@ async function fetchVersion<T>(version: string, request: ZohoApiRequest): Promis
     });
 
     // This version is not served here: let the caller try the next one
-    if (response.status === 404 && !workingVersion) return null;
+    if (response.status === 404 && tryNext) return null;
     if (response.status === 204) return { ok: true, status: 204, data: null as T };
     if (response.status === 401) {
         return { ok: false, status: 401, error: "The Zoho session expired. Reload the page and log in again." };
@@ -55,7 +59,7 @@ async function fetchVersion<T>(version: string, request: ZohoApiRequest): Promis
 
     const isJson = response.headers.get("content-type")?.includes("json");
     const data = isJson ? await response.json().catch(() => null) : null;
-    if (!isJson && !workingVersion) return null;
+    if (!isJson && tryNext) return null;
 
     if (!response.ok) {
         return {
@@ -88,6 +92,33 @@ export async function zohoRequest<T = any>(
             }
         }
         return { ok: false, status: 0, error: "Zoho CRM did not answer on any known API version." };
+    } catch (e) {
+        return { ok: false, status: 0, error: e instanceof Error ? e.message : String(e) };
+    }
+}
+
+/**
+ * Like zohoRequest, but tries every API version for this one request, even when another version is
+ * already known to work. For undocumented endpoints that only some versions serve (mail merge
+ * templates). The version that answers is not remembered for other requests.
+ */
+export async function zohoRequestAnyVersion<T = any>(
+    path: string,
+    params?: ZohoApiRequest["params"]
+): Promise<ZohoApiResponse<T>> {
+    if (!getZohoEnvironment(window.location.href)) {
+        return { ok: false, status: 0, error: "This tab is not a Zoho CRM page." };
+    }
+    if (!path || /[:?#]|\.\./.test(path) || path.startsWith("/")) {
+        return { ok: false, status: 0, error: "Invalid API path." };
+    }
+
+    try {
+        for (const [index, version] of API_VERSIONS.entries()) {
+            const response = await fetchVersion<T>(version, { path, params }, index < API_VERSIONS.length - 1);
+            if (response) return response;
+        }
+        return { ok: false, status: 404, error: "Zoho CRM did not answer on any known API version." };
     } catch (e) {
         return { ok: false, status: 0, error: e instanceof Error ? e.message : String(e) };
     }

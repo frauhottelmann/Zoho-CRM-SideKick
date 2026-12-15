@@ -10,7 +10,7 @@ The extension does not collect, store, sell or transmit any personal data or CRM
 
 ## Data the extension accesses
 
-- **Zoho CRM data.** On Zoho CRM pages (the hosts listed in the extension's manifest), the extension reads metadata (modules, fields, layouts, related lists) and the record that is open in the current tab. It does this by calling the Zoho CRM API of the same CRM tab you are looking at, with the session you are already logged in with. The data is only shown to you in the side panel. It never leaves your browser except in the requests to Zoho CRM itself, which are read-only (GET).
+- **Zoho CRM data.** On Zoho CRM pages (the hosts listed in the extension's manifest), the extension reads metadata (modules, fields, layouts, related lists, setup settings, email, inventory and mail merge templates) and the record that is open in the current tab. It does this by calling the Zoho CRM API of the same CRM tab you are looking at, with the session you are already logged in with. The data is only shown to you in the side panel. It never leaves your browser except in the requests to Zoho CRM itself, which are read-only (GET).
 - **Exports.** When you click an export or copy button, the selected data is saved as a file on your computer or copied to your clipboard. This only happens when you trigger it.
 
 ## Data the extension stores
