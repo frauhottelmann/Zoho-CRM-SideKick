@@ -5,10 +5,12 @@ import metadataBrowser from "./metadataBrowser/button";
 import navigation from "./navigation/button";
 import recordViewer from "./recordViewer/button";
 import createConfiguration from "./setConfiguration/button";
+import templates from "./templates/button";
 
 export const ToolPanelButtonList: ToolPanelButton[] = [
     new metadataBrowser(),
     new recordViewer(),
+    new templates(),
     new navigation(),
     new createConfiguration()
 ];
