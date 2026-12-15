@@ -19,7 +19,7 @@ Chrome uses the `description` from the manifest (max. 132 characters). AMO calls
 > Tools
 >
 > • Metadata Browser: every API-enabled module with label, API name and URL name. For each module: fields (data type, mandatory, read-only, lookup module, picklist values), layouts and related lists. A Settings tab shows the setup metadata (users, roles, profiles, workflow rules, blueprints, variables and more) and exports it as JSON, one area or all at once. Custom functions can be viewed with their source code and exported together. Click an API name to copy it, double-click a row for the raw JSON, export grids as CSV or JSON.
-> • Templates: the email, inventory and mail merge templates of the org, for all modules or one. Email and inventory templates show a preview and their HTML, to copy or download; all templates can be exported with their content as one JSON file.
+> • Templates: the email, inventory and mail merge templates of the org, for all modules or one. Email and inventory templates show a preview and their HTML, to copy or download; mail merge templates show their merge fields from Zoho Writer and a ready mergeAndInvoke Deluge snippet. All templates can be exported as one JSON file.
 > • Record Viewer: every field of the record open in the current tab with label, API name and value, or the full JSON from the API. Follows you as you navigate.
 > • Navigation: jump to Zoho CRM setup pages (modules, users, profiles, roles, workflow rules, blueprints, functions, client scripts, audit log) and to the Zoho API Console.
 > • Configuration Manager: choose which tools open automatically and whether panels overlay or resize the page.
@@ -61,6 +61,8 @@ Chrome uses the `description` from the manifest (max. 132 characters). AMO calls
   > Runs the extension's own bundled tool scripts inside Zoho CRM pages so they can read the page's CRM context and call the same-origin Zoho CRM API. No remote code is injected.
 - **Host permissions** (crm.zoho.* and crmsandbox.zoho.* for all Zoho data centers)
   > The side panel is shown only on Zoho CRM pages. Access is limited to the Zoho CRM hosts of all data centers and their sandboxes, because the tools read CRM metadata and the open record from the CRM the user is working in.
+- **Host permissions** (writer.zoho.* for all Zoho data centers)
+  > Zoho CRM mail merge templates are Zoho Writer documents, and only Zoho Writer can list the merge fields they use. When the user opens a mail merge template in the Templates tool, the extension sends one read-only GET request to the Zoho Writer of the same data center (/writer/api/v1/documents/<id>/fields) with the user's existing Writer session. Writer's API doesn't allow this request from the CRM page itself, so it is made by the background service worker. No other Writer data is read and nothing is changed.
 
 ### Remote code
 

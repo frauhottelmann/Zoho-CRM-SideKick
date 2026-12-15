@@ -4,9 +4,12 @@
 // Mail merge templates have no documented list endpoint; the web app's settings/templates with
 // type=mailmerge is used instead. They are Zoho Writer documents, so the CRM has no content for them.
 
+import messageManager from "../global/MessageManager";
+import { MessageType } from "../types/Message";
 import type { ZohoSettingDefinition } from "./settings";
 import type { ZohoApiResponse } from "./types";
-import { fetchZohoSetting, zohoRequest, zohoRequestAnyVersion } from "./ZohoApi";
+import type { ZohoWriterFields } from "./writer";
+import { fetchZohoPages, fetchZohoSetting, zohoRequest, zohoRequestAnyVersion } from "./ZohoApi";
 
 export type ZohoTemplateKindId = "email" | "inventory" | "mailmerge";
 
@@ -78,12 +81,16 @@ export async function fetchZohoTemplates(
     moduleApiName: string | null
 ): Promise<ZohoApiResponse<ZohoTemplate[]>> {
     if (kind.id === "mailmerge") {
-        const response = await zohoRequestAnyVersion<Record<string, unknown>>(kind.path, {
-            type: "mailmerge",
-            module: moduleApiName ?? undefined
-        });
+        const params = { type: "mailmerge", module: moduleApiName ?? undefined };
+        const first = await zohoRequestAnyVersion<Record<string, unknown>>(kind.path, params);
+        if (!first.ok) return { ok: false, status: first.status, error: first.error };
+        // The list key isn't documented: use "templates" or the first list in the answer
+        const key = Array.isArray(first.data?.templates)
+            ? "templates"
+            : (Object.entries(first.data ?? {}).find(([, value]) => Array.isArray(value))?.[0] ?? "templates");
+        const response = await fetchZohoPages(kind.path, params, key, 200, zohoRequestAnyVersion);
         if (!response.ok) return { ok: false, status: response.status, error: response.error };
-        return { ok: true, status: response.status, data: pickList(response.data, "templates") as ZohoTemplate[] };
+        return { ok: true, status: response.status, data: Array.isArray(response.data) ? response.data : [] };
     }
 
     const setting = LIST_SETTINGS[kind.id];
@@ -118,4 +125,19 @@ export function templateModuleName(template: ZohoTemplate): string {
 
 export function templateName(template: ZohoTemplate): string {
     return template.name ?? template.display_name ?? template.file_name ?? template.id ?? "";
+}
+
+/** The Zoho Writer document behind a mail merge template */
+export function templateWriterDocumentId(template: ZohoTemplate): string | null {
+    const id = template.resource_id ?? template.document_id;
+    return typeof id === "string" && id ? id : null;
+}
+
+/** Reads the merge fields of a mail merge template from Zoho Writer, through the background worker. */
+export async function fetchMailMergeFields(template: ZohoTemplate): Promise<ZohoApiResponse<ZohoWriterFields>> {
+    const documentId = templateWriterDocumentId(template);
+    if (!documentId) return { ok: false, status: 0, error: "This template has no Writer document id." };
+    const response = (await messageManager.sendMessage(MessageType.GETWRITERFIELDS, documentId)) as
+        ZohoApiResponse<ZohoWriterFields> | undefined;
+    return response ?? { ok: false, status: 0, error: "The extension did not answer. Reload the page and try again." };
 }

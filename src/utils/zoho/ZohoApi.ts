@@ -235,24 +235,49 @@ export async function fetchZohoSetting(
         return { ok: true, status: response.status, data: response.data?.[setting.key] ?? [] };
     }
 
+    return fetchZohoPages(setting.path, baseParams, setting.key, setting.perPage);
+}
+
+function firstId(items: unknown[]): unknown {
+    const first = items[0] as Record<string, unknown> | undefined;
+    return first && typeof first === "object" ? (first.id ?? JSON.stringify(first)) : first;
+}
+
+/**
+ * Reads every page of a paged list and returns the content of `key`. Zoho signals more pages with
+ * info.more_records, but not every endpoint sends info (mail merge templates, some settings), so a
+ * full page without info is taken as "there may be more" too. An endpoint that ignores the page
+ * parameter answers with the first page again; that ends the loop instead of repeating the entries.
+ */
+export async function fetchZohoPages(
+    path: string,
+    baseParams: ZohoApiRequest["params"],
+    key: string,
+    perPage = 200,
+    request: (path: string, params: ZohoApiRequest["params"]) => Promise<ZohoApiResponse<any>> = cachedRequest
+): Promise<ZohoApiResponse<unknown>> {
     const items: unknown[] = [];
     let pageToken: string | undefined;
+    let previousFirstId: unknown;
     for (let page = 1; page <= MAX_PAGES; page++) {
-        const params = {
-            ...baseParams,
-            per_page: setting.perPage ?? 200,
-            ...(pageToken ? { page_token: pageToken } : { page })
-        };
-        const response = await cachedRequest<Record<string, any>>(setting.path, params);
+        const params = { ...baseParams, per_page: perPage, ...(pageToken ? { page_token: pageToken } : { page }) };
+        const response = await request(path, params);
         if (!response.ok) return response;
 
-        const chunk = response.data?.[setting.key];
-        if (Array.isArray(chunk)) items.push(...chunk);
-        else if (chunk !== undefined && chunk !== null) return { ok: true, status: response.status, data: chunk };
+        const chunk = response.data?.[key];
+        if (chunk !== undefined && chunk !== null && !Array.isArray(chunk)) {
+            return { ok: true, status: response.status, data: chunk };
+        }
+        if (!Array.isArray(chunk) || chunk.length === 0) break;
+        if (page > 1 && firstId(chunk) === previousFirstId) break;
+        previousFirstId = firstId(chunk);
+        items.push(...chunk);
 
         const info = response.data?.info;
-        if (!info?.more_records) break;
-        pageToken = info.next_page_token ?? undefined;
+        const more =
+            typeof info?.more_records === "boolean" ? info.more_records : chunk.length >= (info?.per_page ?? perPage);
+        if (!more) break;
+        pageToken = info?.next_page_token ?? undefined;
     }
     return { ok: true, status: 200, data: items };
 }
