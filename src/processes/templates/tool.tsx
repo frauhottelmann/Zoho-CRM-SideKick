@@ -24,6 +24,7 @@ import { ProcessButton, type ProcessProps, type ProcessRef } from "../../utils/g
 import { downloadBlob, downloadJsonFile } from "../../utils/global/common";
 import useCopyWithSnack from "../../utils/hooks/use/useCopyWithSnack";
 import {
+    fetchMailMergeFields,
     fetchZohoTemplateContent,
     fetchZohoTemplates,
     templateModuleName,
@@ -32,9 +33,11 @@ import {
     type ZohoTemplate,
     type ZohoTemplateKind
 } from "../../utils/zoho/templates";
+import type { ZohoWriterFields } from "../../utils/zoho/writer";
 import { clearZohoCache, useZohoLoader, useZohoModules } from "../../utils/zoho/ZohoApi";
 import { JsonPanel, QueryError } from "../metadataBrowser/components";
 import MetadataToolbar from "../metadataBrowser/MetadataToolbar";
+import { MailMergeFieldsGrid, MergeAndInvokeScript } from "./MailMergeFields";
 
 class TemplatesProcess extends ProcessButton {
     static id = "templates";
@@ -238,7 +241,13 @@ function TemplateDetails(props: { kind: ZohoTemplateKind; template: ZohoTemplate
         kind.hasContent ? `template-content:${kind.id}:${template.id}` : null,
         () => fetchZohoTemplateContent(kind, template.id)
     );
-    const [tab, setTab] = useState<"preview" | "html" | "json">(kind.hasContent ? "preview" : "json");
+    const isMailMerge = kind.id === "mailmerge";
+    const mergeFields = useZohoLoader<ZohoWriterFields>(isMailMerge ? `writer-fields:${template.id}` : null, () =>
+        fetchMailMergeFields(template)
+    );
+    const [tab, setTab] = useState<"preview" | "html" | "fields" | "deluge" | "json">(
+        kind.hasContent ? "preview" : isMailMerge ? "fields" : "json"
+    );
     const copy = useCopyWithSnack({ textPrefix: "HTML" });
     const value = detail.data ?? template;
     const content = typeof detail.data?.content === "string" ? detail.data.content : null;
@@ -273,17 +282,14 @@ function TemplateDetails(props: { kind: ZohoTemplateKind; template: ZohoTemplate
                     <b>Subject:</b> {template.subject}
                 </Typography>
             )}
-            {detail.loading && <LinearProgress />}
+            {(detail.loading || mergeFields.loading) && <LinearProgress />}
             <QueryError query={detail} />
-            {!kind.hasContent && (
-                <Alert severity="info">
-                    Mail merge templates are Zoho Writer documents. Zoho CRM only knows their metadata; open the
-                    document in Zoho Writer to see its content.
-                </Alert>
-            )}
+            <QueryError query={mergeFields} />
             <Tabs value={tab} onChange={(_, next) => setTab(next)}>
                 {kind.hasContent && <Tab value="preview" label="Preview" />}
                 {kind.hasContent && <Tab value="html" label="HTML" />}
+                {isMailMerge && <Tab value="fields" label="Merge fields" />}
+                {isMailMerge && <Tab value="deluge" label="mergeAndInvoke" />}
                 <Tab value="json" label="JSON" />
             </Tabs>
             <Box flex="1 1 auto" minHeight={0}>
@@ -307,8 +313,25 @@ function TemplateDetails(props: { kind: ZohoTemplateKind; template: ZohoTemplate
                         {content}
                     </Box>
                 )}
+                {tab === "fields" && (
+                    <MailMergeFieldsGrid
+                        fields={mergeFields.data?.merge ?? []}
+                        loading={mergeFields.loading}
+                        fileName={`zoho-mailmerge-fields-${fileSafe(name)}`}
+                    />
+                )}
+                {tab === "deluge" && mergeFields.data && (
+                    <MergeAndInvokeScript template={template} fields={mergeFields.data.merge} />
+                )}
                 {tab === "json" && !detail.loading && (
-                    <JsonPanel value={value} fileName={`zoho-${kind.id}-template-${template.id}.json`} />
+                    <JsonPanel
+                        value={
+                            isMailMerge && mergeFields.data
+                                ? { ...template, merge_fields: mergeFields.data.merge }
+                                : value
+                        }
+                        fileName={`zoho-${kind.id}-template-${template.id}.json`}
+                    />
                 )}
             </Box>
         </Stack>
@@ -339,8 +362,9 @@ function fileSafe(name: string) {
 
 /**
  * Downloads all templates of all three kinds as one JSON file: email and inventory templates with their
- * content (one request per template), mail merge templates with their metadata. A kind or template that
- * can't be read is listed under "errors" or keeps a content_error.
+ * content, mail merge templates with their merge fields from Zoho Writer (one request per template). A
+ * kind or template that can't be read is listed under "errors" or keeps a content_error or
+ * merge_fields_error.
  */
 function ExportAllButton() {
     const { enqueueSnackbar } = useSnackbar();
@@ -367,20 +391,26 @@ function ExportAllButton() {
                 errors[kind.id] = list.error ?? `Request failed with status ${list.status}.`;
                 continue;
             }
-            if (!kind.hasContent) {
-                result[kind.id] = list.data;
-                continue;
-            }
-
             const templates: unknown[] = [];
             for (const [index, template] of list.data.entries()) {
                 if (unmounted.current) return;
-                const detail = await fetchZohoTemplateContent(kind, template.id);
-                if (detail.ok && detail.data) {
-                    templates.push({ ...template, ...detail.data });
+                if (kind.hasContent) {
+                    const detail = await fetchZohoTemplateContent(kind, template.id);
+                    if (detail.ok && detail.data) {
+                        templates.push({ ...template, ...detail.data });
+                    } else {
+                        contentErrors++;
+                        templates.push({ ...template, content_error: detail.error ?? `Status ${detail.status}.` });
+                    }
                 } else {
-                    contentErrors++;
-                    templates.push({ ...template, content_error: detail.error ?? `Status ${detail.status}.` });
+                    // Mail merge templates: their merge fields from Zoho Writer instead of a content
+                    const fields = await fetchMailMergeFields(template);
+                    if (fields.ok && fields.data) {
+                        templates.push({ ...template, merge_fields: fields.data.merge });
+                    } else {
+                        contentErrors++;
+                        templates.push({ ...template, merge_fields_error: fields.error ?? `Status ${fields.status}.` });
+                    }
                 }
                 setProgress({ label: kind.label, done: index + 1, total: list.data.length });
             }
@@ -396,14 +426,14 @@ function ExportAllButton() {
         const failedKinds = Object.keys(errors).length;
         enqueueSnackbar(
             failedKinds || contentErrors
-                ? `${count} templates exported. ${failedKinds ? `${failedKinds} kind(s) could not be listed (see "errors"). ` : ""}${contentErrors ? `The content of ${contentErrors} could not be read (see "content_error").` : ""}`
-                : `${count} templates exported with their content.`,
+                ? `${count} templates exported. ${failedKinds ? `${failedKinds} kind(s) could not be listed (see "errors"). ` : ""}${contentErrors ? `The content or fields of ${contentErrors} could not be read (see "content_error", "merge_fields_error").` : ""}`
+                : `${count} templates exported with their content and merge fields.`,
             { variant: failedKinds || contentErrors ? "warning" : "default" }
         );
     };
 
     return (
-        <Tooltip title="Download all email, inventory and mail merge templates, with their content, as one JSON file">
+        <Tooltip title="Download all email, inventory and mail merge templates, with their content and merge fields, as one JSON file">
             <span>
                 <Button size="small" startIcon={<DownloadIcon />} onClick={exportAll} disabled={!!progress}>
                     {progress

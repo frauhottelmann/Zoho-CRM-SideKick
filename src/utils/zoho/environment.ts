@@ -66,6 +66,17 @@ export function getZohoEnvironment(url: string | undefined | null): ZohoEnvironm
     };
 }
 
+/**
+ * Zoho Writer of the CRM's data center, e.g. https://writer.zoho.eu for crm.zoho.eu and
+ * crmsandbox.zoho.eu. Mail merge templates are Writer documents and only Writer knows their fields.
+ */
+export function getZohoWriterOrigin(url: string | undefined | null): string | null {
+    const env = getZohoEnvironment(url);
+    if (!env) return null;
+    const brand = new URL(env.origin).hostname.match(HOST_REGEX)?.[2];
+    return brand ? `https://writer.${brand}.${env.domainSuffix}` : null;
+}
+
 export function isZohoCrmPage(url: string): boolean {
     const env = getZohoEnvironment(url);
     return !!env && new URL(url).pathname.startsWith("/crm/");

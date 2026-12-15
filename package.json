@@ -62,7 +62,15 @@
             "https://crmsandbox.zoho.jp/*",
             "https://crmsandbox.zoho.com.cn/*",
             "https://crmsandbox.zoho.sa/*",
-            "https://crmsandbox.zohocloud.ca/*"
+            "https://crmsandbox.zohocloud.ca/*",
+            "https://writer.zoho.com/*",
+            "https://writer.zoho.eu/*",
+            "https://writer.zoho.in/*",
+            "https://writer.zoho.com.au/*",
+            "https://writer.zoho.jp/*",
+            "https://writer.zoho.com.cn/*",
+            "https://writer.zoho.sa/*",
+            "https://writer.zohocloud.ca/*"
         ],
         "permissions": [
             "storage"

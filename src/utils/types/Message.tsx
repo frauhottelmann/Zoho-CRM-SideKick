@@ -5,5 +5,8 @@ export enum MessageType {
     SETCONFIGURATION = "setConfiguration",
     GETCONFIGURATION = "getConfiguration",
 
-    OPENOPTIONS = "OpenOptions"
+    OPENOPTIONS = "OpenOptions",
+
+    /** Reads the merge fields of a Zoho Writer document (a mail merge template). data: the document id */
+    GETWRITERFIELDS = "GetWriterFields"
 }
