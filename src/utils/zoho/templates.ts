@@ -6,7 +6,7 @@
 
 import type { ZohoSettingDefinition } from "./settings";
 import type { ZohoApiResponse } from "./types";
-import { fetchZohoSetting, zohoRequest, zohoRequestAnyVersion } from "./ZohoApi";
+import { fetchZohoPages, fetchZohoSetting, zohoRequest, zohoRequestAnyVersion } from "./ZohoApi";
 
 export type ZohoTemplateKindId = "email" | "inventory" | "mailmerge";
 
@@ -78,12 +78,16 @@ export async function fetchZohoTemplates(
     moduleApiName: string | null
 ): Promise<ZohoApiResponse<ZohoTemplate[]>> {
     if (kind.id === "mailmerge") {
-        const response = await zohoRequestAnyVersion<Record<string, unknown>>(kind.path, {
-            type: "mailmerge",
-            module: moduleApiName ?? undefined
-        });
+        const params = { type: "mailmerge", module: moduleApiName ?? undefined };
+        const first = await zohoRequestAnyVersion<Record<string, unknown>>(kind.path, params);
+        if (!first.ok) return { ok: false, status: first.status, error: first.error };
+        // The list key isn't documented: use "templates" or the first list in the answer
+        const key = Array.isArray(first.data?.templates)
+            ? "templates"
+            : (Object.entries(first.data ?? {}).find(([, value]) => Array.isArray(value))?.[0] ?? "templates");
+        const response = await fetchZohoPages(kind.path, params, key, 200, zohoRequestAnyVersion);
         if (!response.ok) return { ok: false, status: response.status, error: response.error };
-        return { ok: true, status: response.status, data: pickList(response.data, "templates") as ZohoTemplate[] };
+        return { ok: true, status: response.status, data: Array.isArray(response.data) ? response.data : [] };
     }
 
     const setting = LIST_SETTINGS[kind.id];
