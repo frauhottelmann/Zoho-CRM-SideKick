@@ -44,6 +44,24 @@ import { setFitOverlaysActive } from "../utils/zoho/fitOverlays";
 import { useZohoHeaderHeight } from "../utils/zoho/useZohoHeaderHeight";
 import { defaultToolList, getToolButton } from "./buttonList";
 
+// Zoho's own stylesheets set `overflow: hidden !important` on the body on some pages, e.g. with
+// `body.builder_page_body` in the layout editor. That beats a plain `body` selector, turns the body into a
+// scroll container, and Zoho then scrolls it while a section is dragged, so the page moves up and its fixed
+// bottom bar ends up in the middle of the window. The never-matching id raises the specificity above Zoho's.
+const PAGE_HTML_SELECTOR = "html:not(#zoho-sidekick-none)";
+const PAGE_BODY_SELECTOR = `${PAGE_HTML_SELECTOR} > body:not(#zoho-sidekick-none)`;
+
+// The page itself never needs to scroll while it is narrowed: Zoho scrolls its inner containers.
+// Covers browsers or Zoho rules where the body still becomes a scroll container despite the clip.
+function resetPageScroll() {
+    for (const element of [document.scrollingElement, document.body]) {
+        if (element && (element.scrollTop !== 0 || element.scrollLeft !== 0)) {
+            element.scrollTop = 0;
+            element.scrollLeft = 0;
+        }
+    }
+}
+
 export const MainScreen: React.FunctionComponent = () => {
     return (
         // <React.StrictMode>
@@ -139,8 +157,8 @@ const MainScreenCustomPanel: React.FunctionComponent = () => {
                           // Zoho keeps hidden fixed elements below the window (e.g. the chatbot at top: 1208px).
                           // Inside the transformed body they would extend the page and make it scroll past its end,
                           // so the body clips them like the window did and the document itself does not scroll.
-                          html: ["overflow: hidden !important"],
-                          body: [
+                          [PAGE_HTML_SELECTOR]: ["overflow: hidden !important"],
+                          [PAGE_BODY_SELECTOR]: [
                               `width: calc(100% - ${reservedWidth}px) !important`,
                               "height: 100vh !important",
                               "margin-left: 0 !important",
@@ -151,10 +169,12 @@ const MainScreenCustomPanel: React.FunctionComponent = () => {
                       }
                     : {}
             );
-            if (reservedWidth > 0 && document.scrollingElement) {
+            if (reservedWidth > 0) {
                 // Undo a scroll that happened before the page was clipped
-                document.scrollingElement.scrollTop = 0;
-                document.scrollingElement.scrollLeft = 0;
+                resetPageScroll();
+                document.body.addEventListener("scroll", resetPageScroll, { passive: true });
+            } else {
+                document.body.removeEventListener("scroll", resetPageScroll);
             }
             // Let Zoho recalculate layouts that depend on the available width
             window.dispatchEvent(new Event("resize"));
