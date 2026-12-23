@@ -41,9 +41,9 @@
         "@types/react": "18.2.48",
         "@types/react-dom": "18.2.18",
         "ajv": "^8.20.0",
-        "oxlint": "^1.97.0",
-        "prettier": "3.10.2",
-        "typescript": "7.0.2"
+        "oxlint": "^1.98.0",
+        "prettier": "3.10.3",
+        "typescript": "7.1.2"
     },
     "manifest": {
         "host_permissions": [
